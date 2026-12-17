@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Problem Map â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <!-- Leaflet is vendored locally (frontend/vendor/) so the map works offline. -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <style>
+    .map-shell { display: grid; grid-template-columns: 300px 1fr; gap: 0; height: calc(100vh - var(--stick-h, 116px)); }
+    .map-side { border-right: 1px solid var(--border); background: #fff; overflow-y: auto; padding: 16px; }
+    #liveMap { height: 100%; width: 100%; }
+    @media (max-width: 860px) {
+      .map-shell { grid-template-columns: 1fr; height: auto; }
+      .map-side { border-right: 0; border-bottom: 1px solid var(--border); }
+      #liveMap { height: 60vh; }
+    }
+  </style>
+</head>
+<body data-page-title="page.map">
+  <div id="site-header"></div>
+
+  <div class="map-shell">
+    <aside class="map-side">
+      <h2 style="font-size:1.2rem" data-i18n="map.title">Live Problem Map</h2>
+      <p class="small muted" data-i18n="map.privacy_note">Markers are public-safe: citizen name, mobile and email are never shown on the map.</p>
+
+      <div class="field"><label data-i18n="filter.category">Category</label><select id="fCategory"></select></div>
+      <div class="field"><label data-i18n="filter.severity">Severity</label><select id="fSeverity"></select></div>
+      <div class="field"><label data-i18n="filter.status">Status</label><select id="fStatus"></select></div>
+      <div class="field"><label data-i18n="filter.locality">Locality</label><select id="fLocality"></select></div>
+      <button class="btn btn-outline btn-sm btn-block" id="resetFilters" data-i18n="filter.reset">Reset filters</button>
+
+      <section id="route-planner" class="card" style="padding:12px;margin-top:16px">
+        <h3 style="font-size:1rem;margin:0 0 8px" data-i18n="route.title">Safer Route Planner</h3>
+        <p class="small muted" data-i18n="route.privacy">Place searches go to OpenStreetMap Nominatim; route coordinates go to OSRM when you request routes.</p>
+        <p class="small muted" data-i18n="route.disclaimer">Routes do not use live traffic. Hazard reports may be incomplete, old, or unverified.</p>
+        <form id="routeForm">
+          <div class="field">
+            <label for="routeOrigin" data-i18n="route.start">Starting location</label>
+            <input id="routeOrigin" required maxlength="200" autocomplete="street-address" />
+          </div>
+          <button type="button" class="btn btn-outline btn-sm btn-block" id="useCurrentLocation" data-i18n="route.use_gps">Use my current location</button>
+          <div class="field" style="margin-top:8px">
+            <label for="routeDestination" data-i18n="route.destination">Destination</label>
+            <input id="routeDestination" required maxlength="200" autocomplete="street-address" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm btn-block" id="findRoutes" data-i18n="route.find">Find routes</button>
+        </form>
+        <div id="routeStatus" class="small muted" role="status" aria-live="polite" style="margin-top:8px"></div>
+        <div id="routeResults" style="margin-top:8px"></div>
+        <div id="routeHazards" style="margin-top:8px"></div>
+        <div class="map-legend" style="margin-top:8px">
+          <span><span class="dot" style="background:#c0392b"></span><span data-i18n="route.warning_legend">Reported hazard</span></span>
+          <span><span class="dot" style="background:#12805c"></span><span data-i18n="route.safer_legend">Fewest reported hazards</span></span>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:12px 0" />
+        <h4 style="margin:0 0 6px;font-size:.95rem" data-i18n="route.report_title">Report a road hazard</h4>
+        <p class="small muted" data-i18n="route.report_disclaimer">Community pointers are unverified and expire after 12 hours. Only report observed conditions.</p>
+        <div class="field">
+          <label for="routeHazardType" data-i18n="route.hazard_type">Hazard type</label>
+          <select id="routeHazardType">
+            <option value="traffic" data-i18n="route.type.traffic">Heavy traffic / crowd</option>
+            <option value="roadblock" data-i18n="route.type.roadblock">Roadblock / obstruction</option>
+            <option value="waterlogging" data-i18n="route.type.waterlogging">Waterlogging</option>
+            <option value="road_damage" data-i18n="route.type.road_damage">Road damage</option>
+            <option value="other" data-i18n="route.type.other">Other danger</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-block" id="pickHazardLocation" data-i18n="route.pick">Pick a point on the map</button>
+        <div id="hazardPointStatus" class="small muted" role="status" aria-live="polite" style="margin-top:6px"></div>
+        <button type="button" class="btn btn-primary btn-sm btn-block" id="submitHazard" disabled data-i18n="route.submit_hazard">Submit hazard pointer</button>
+        <div id="hazardSubmitStatus" class="small muted" role="status" aria-live="polite" style="margin-top:6px"></div>
+      </section>
+
+      <section id="road-analysis" style="margin-top:16px">
+      <h3 style="font-size:1rem;margin:0 0 8px" data-i18n="nav.road_analysis">AI Road Analysis</h3>
+      <label class="small" style="display:flex;align-items:center;gap:8px">
+        <input id="qualityToggle" type="checkbox" checked />
+        <span data-i18n="map.quality_toggle">Show road quality estimate</span>
+      </label>
+      <p class="small muted" data-i18n="map.quality_disclaimer"></p>
+      <div class="map-legend" style="margin-top:8px">
+        <span><span class="dot" style="background:#c0392b"></span><span data-i18n="map.quality.poor">Poor (0â€“44)</span></span>
+        <span><span class="dot" style="background:#d9822b"></span><span data-i18n="map.quality.fair">Fair (45â€“74)</span></span>
+        <span><span class="dot" style="background:#12805c"></span><span data-i18n="map.quality.good">Good (75â€“100)</span></span>
+      </div>
+      <div id="qualityCount" class="small muted" style="margin-top:8px"></div>
+      <article class="card" style="padding:12px;margin-top:16px">
+        <h3 style="font-size:1rem;margin:0 0 4px" data-i18n="dna.title">Road DNA Analyzer</h3>
+        <p class="small muted" data-i18n="dna.subtitle">AI-Powered Road Intelligence System</p>
+        <p class="small" data-i18n="dna.description">Select a mapped area to review its road-report history, present condition and estimated future risk.</p>
+        <p class="small muted" data-i18n="dna.disclaimer"></p>
+        <div class="field">
+          <label for="dnaLocation" data-i18n="dna.select">Select a road area</label>
+          <select id="dnaLocation"></select>
+        </div>
+        <div id="dnaEmpty" class="small muted" data-i18n="dna.empty">No road report history is available in this area yet.</div>
+        <div id="dnaDetails" hidden>
+          <div class="small" style="margin:10px 0"><strong data-i18n="dna.identity">Road digital identity</strong><div id="dnaIdentity"></div></div>
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:10px">
+            <strong data-i18n="dna.past">Past</strong>
+            <div class="small" id="dnaPast"></div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:10px">
+            <strong data-i18n="dna.present">Present</strong>
+            <div class="small" id="dnaPresent"></div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:10px">
+            <strong data-i18n="dna.future">Future risk indicator</strong>
+            <div class="small" id="dnaFuture"></div>
+          </div>
+        </div>
+      </article>
+      </section>
+      <div class="map-legend" style="margin-top:16px">
+        <span><span class="dot dot-High"></span><span data-i18n="sev.High">High</span></span>
+        <span><span class="dot dot-Medium"></span><span data-i18n="sev.Medium">Medium</span></span>
+        <span><span class="dot dot-Low"></span><span data-i18n="sev.Low">Low</span></span>
+      </div>
+      <div id="count" class="small muted" style="margin-top:10px"></div>
+    </aside>
+    <div id="liveMap"></div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/auth.js?v=20261215b"></script>
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/map.js?v=20261030c"></script>
+  <script src="js/route-planner.js?v=20261030c"></script>
+  <script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const CATS = ["Road","Garbage","Water","Drainage","Street Light","Tree","Public Safety","Other"];
+    const SEVS = ["High","Medium","Low"];
+    const STATS = ["Reported","Verified","Assigned","In Progress","Resolved","Rejected"];
+    let mm;
+    let dnaCells = [];
+
+    function cellKey(cell) {
+      return `${cell.latitude},${cell.longitude}`;
+    }
+
+    function selectDnaCell(cell) {
+      const select = $("dnaLocation");
+      if (!cell) {
+        $("dnaEmpty").hidden = false;
+        $("dnaDetails").hidden = true;
+        return;
+      }
+      select.value = cellKey(cell);
+      $("dnaEmpty").hidden = true;
+      $("dnaDetails").hidden = false;
+      $("dnaIdentity").textContent =
+        `${cell.locality || I18N.t("dna.unknown_locality")} Â· ${cell.latitude.toFixed(3)}, ${cell.longitude.toFixed(3)}`;
+
+      const issueHistory = Object.entries(cell.issue_history)
+        .sort((a, b) => b[1] - a[1])
+        .map(([issue, count]) => `${NS.issueLabel(issue)} (${count})`)
+        .join(", ") || I18N.t("dna.no_issue_history");
+      $("dnaPast").textContent = [
+        I18N.tf("dna.total_reports", { count: cell.total_reports }),
+        I18N.tf("dna.first_report", { date: NS.fmtDate(cell.first_report_at) }),
+        I18N.tf("dna.last_report", { date: NS.fmtDate(cell.last_report_at) }),
+        I18N.tf("dna.resolved_reports", { count: cell.resolved_reports }),
+        I18N.tf("dna.repairs", { count: cell.repair_records }),
+        cell.last_repair_at
+          ? I18N.tf("dna.last_repair", { date: NS.fmtDate(cell.last_repair_at) })
+          : I18N.t("dna.no_repair_date"),
+        I18N.tf("dna.issue_history", { issues: issueHistory }),
+      ].join(" Â· ");
+      $("dnaPresent").textContent = I18N.tf("dna.current", {
+        active: cell.active_damage_reports,
+        score: cell.road_quality_score,
+      });
+      $("dnaFuture").textContent = I18N.tf("dna.risk", {
+        level: I18N.tOr("dna.risk." + cell.future_risk_level.toLowerCase(), cell.future_risk_level),
+        score: cell.future_risk_score,
+      }) + " " + I18N.t("dna.weather_note");
+    }
+
+    function populateDnaSelector(cells) {
+      const select = $("dnaLocation");
+      const previous = select.value;
+      dnaCells = cells;
+      select.innerHTML = cells.map(cell => {
+        const key = cellKey(cell);
+        const area = `${cell.locality || I18N.t("dna.unknown_locality")} Â· ${cell.latitude.toFixed(3)}, ${cell.longitude.toFixed(3)}`;
+        return `<option value="${NS.esc(key)}">${NS.esc(area)}</option>`;
+      }).join("");
+      const selected = cells.find(cell => cellKey(cell) === previous) || cells[0];
+      selectDnaCell(selected);
+    }
+
+    function opts(sel, arr, labelFn) {
+      sel.innerHTML = `<option value="">${NS.esc(I18N.t("filter.all"))}</option>` +
+        arr.map(v => `<option value="${NS.esc(v)}">${NS.esc(labelFn ? labelFn(v) : v)}</option>`).join("");
+    }
+
+    /* Status enum values keep their spaces in the data ("In Progress") but not
+       in the dictionary keys, so the same normalisation as the dashboard runs. */
+    const statusLabel = (v) => I18N.tOr("status." + v.replace(/\s+/g, ""), v);
+
+    function buildFilters(localities) {
+      opts($("fCategory"), CATS, v => I18N.tOr("cat." + v, v));
+      opts($("fSeverity"), SEVS, v => I18N.tOr("sev." + v, v));
+      opts($("fStatus"), STATS, statusLabel);
+      opts($("fLocality"), localities);
+    }
+
+    async function load() {
+      const params = {};
+      ["fCategory","fSeverity","fStatus","fLocality"].forEach(id => {
+        const v = $(id).value; if (v) params[id.slice(1)] = v;
+      });
+      // map endpoint expects category/severity/status/locality
+      const q = {};
+      if (params.fCategory) q.category = params.fCategory;
+      if (params.fSeverity) q.severity = params.fSeverity;
+      if (params.fStatus) q.status = params.fStatus;
+      if (params.fLocality) q.locality = params.fLocality;
+      try {
+        const items = await API.mapMarkers(q);
+        $("count").textContent = items.length
+          ? I18N.tf("map.shown", { count: items.length })
+          : I18N.t("map.no_markers");
+        mm.render(items, (it) => {
+          mm.leaflet.setView([it.latitude, it.longitude], 17);
+        });
+      } catch (e) {
+        $("count").textContent = e.message || I18N.t("state.error.text");
+      }
+      try {
+        const quality = await API.roadDna(params.fLocality ? { locality: params.fLocality } : {});
+        mm.renderQuality(quality);
+        populateDnaSelector(quality);
+        $("qualityCount").textContent = quality.length
+          ? I18N.tf("map.quality_cells", { count: quality.length })
+          : I18N.t("map.quality_empty");
+      } catch (e) {
+        $("qualityCount").textContent = e.message || I18N.t("state.error.text");
+        mm.renderQuality([]);
+        populateDnaSelector([]);
+      }
+    }
+
+    function popup(it) {
+      return `<div style="min-width:180px">
+        <strong>${NS.esc(it.complaint_code)}</strong> ${it.is_demo ? `<span class="tag-demo">${NS.esc(I18N.t("common.demo"))}</span>` : ''}<br/>
+        ${NS.esc(I18N.tOr("cat." + it.category, it.category))} Â· ${NS.esc(it.locality || "")}<br/>
+        ${NS.sevBadge(it.severity)} ${NS.statusBadge(it.status)}<br/>
+        <span class="small muted">${NS.esc(NS.fmtDate(it.created_at))}</span><br/>
+        <a href="track.html?code=${encodeURIComponent(it.complaint_code)}">${NS.esc(I18N.t("map.track"))}</a>
+      </div>`;
+    }
+
+    function qualityPopup(cell) {
+      return `<div style="min-width:180px">
+        <strong>${NS.esc(I18N.t("map.quality_score"))}: ${cell.road_quality_score}/100</strong><br/>
+        ${NS.esc(cell.locality || "")}<br/>
+        ${NS.esc(I18N.tf("map.quality_reports", { count: cell.active_damage_reports }))}<br/>
+        ${NS.esc(I18N.tf("map.quality_high", { count: cell.high_reports }))}
+      </div>`;
+    }
+
+    async function init() {
+      mm = NSMap.markerMap("liveMap", {
+        popup,
+        qualityPopup,
+        onQualityClick: selectDnaCell,
+      });
+      RoutePlanner.init(mm);
+      mm.showQuality($("qualityToggle").checked);
+      buildFilters([]);
+      let localities = [];
+      try {
+        const all = await API.mapMarkers();
+        localities = [...new Set(all.map(a => a.locality).filter(Boolean))].sort();
+      } catch (e) { /* filters stay usable without locality options */ }
+      buildFilters(localities);
+      ["fCategory","fSeverity","fStatus","fLocality"].forEach(id => $(id).addEventListener("change", load));
+      $("dnaLocation").addEventListener("change", () => {
+        selectDnaCell(dnaCells.find(cell => cellKey(cell) === $("dnaLocation").value));
+      });
+      $("qualityToggle").addEventListener("change", () => mm.showQuality($("qualityToggle").checked));
+      $("resetFilters").addEventListener("click", () => {
+        ["fCategory","fSeverity","fStatus","fLocality"].forEach(id => $(id).value = "");
+        load();
+      });
+      document.addEventListener("ns:rerender", () => { buildFilters(localities); load(); });
+      load();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  </script>
+</body>
+</html>

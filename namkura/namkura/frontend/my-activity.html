@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- A citizen dashboard: any signed-in account, whatever its role. The
+       backend re-checks the session on every call, so this gate is comfort,
+       not security. -->
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAccount();</script>
+</head>
+<body data-page-title="page.my_activity">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 data-i18n="my.title">My Dashboard</h1>
+      <p class="muted" id="myHello"></p>
+      <p class="small muted" data-i18n="my.privacy">
+        This page shows only the complaints filed by your own account. It is not
+        visible to other citizens, and it never shows another person's details.
+      </p>
+
+      <div id="myState"></div>
+
+      <div id="myCards" class="grid grid-4" style="margin:18px 0"></div>
+      <section class="card" aria-labelledby="myFeedbackTitle">
+        <h2 id="myFeedbackTitle" data-i18n="my.feedback_title">Repair success and your feedback</h2>
+        <p class="small muted" data-i18n="my.feedback_summary_note">
+          A repair counts as confirmed success only after you say it looks complete.
+        </p>
+        <div id="myFeedbackSummary" class="grid grid-3"></div>
+      </section>
+
+      <div class="card">
+        <div class="filters" style="margin-bottom:12px">
+          <div class="field"><label for="fStatus" data-i18n="filter.status">Status</label><select id="fStatus"></select></div>
+          <div class="field"><label for="fSearch" data-i18n="common.search">Search</label>
+            <input type="text" id="fSearch" data-i18n-ph="my.search_ph" placeholder="Search ID, problem or locality" /></div>
+          <div class="field"><label for="fSort" data-i18n="my.sort">Sort by</label>
+            <select id="fSort">
+              <option value="recent" data-i18n="my.sort_recent">Newest first</option>
+              <option value="oldest" data-i18n="my.sort_oldest">Oldest first</option>
+            </select></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="tbl.id">Complaint ID</th>
+              <th data-i18n="tbl.date">Date</th>
+              <th data-i18n="tbl.cat">Category</th>
+              <th data-i18n="tbl.problem">Problem</th>
+              <th data-i18n="tbl.loc">Locality</th>
+              <th data-i18n="tbl.sev">Severity</th>
+              <th data-i18n="tbl.status">Status</th>
+              <th data-i18n="my.feedback_column">Repair feedback</th>
+              <th data-i18n="tbl.actions">Actions</th>
+            </tr></thead>
+            <tbody id="tbody"></tbody>
+            <tbody id="emptyRow" class="hidden">
+              <tr><td colspan="9" class="center muted" style="padding:24px" data-i18n="my.empty_filter">No complaints match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" id="myNote" style="margin-top:10px"></p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2 data-i18n="my.next_title">What you can do next</h2>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="report.html" data-i18n="my.next_report">Report a new problem</a>
+          <a class="btn btn-outline" href="map.html" data-i18n="my.next_map">See the problem map</a>
+          <a class="btn btn-outline" href="budget.html" data-i18n="my.next_budget">Project budgets</a>
+          <a class="btn btn-ghost hidden" id="staffLink" href="dashboard.html" data-i18n="nav.dashboard">Authority Dashboard</a>
+        </div>
+        <p class="small muted" data-i18n="my.assistant_hint">Ask à®¨à®®à¯à®® AI anything about reporting, tracking or budgets â€” the button is at the bottom right of every page.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/my_activity.js?v=20261029j"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Jobs — Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <link rel="stylesheet" href="css/local-jobs.css?v=20261215a" />
+</head>
+<body data-page-title="page.local_jobs">
+  <div id="site-header"></div>
+  <main class="section">
+    <div class="container jobs-page">
+      <header class="jobs-heading">
+        <div>
+          <h1 data-i18n="jobs.title">Local Jobs</h1>
+          <p data-i18n="jobs.intro">Search verified local openings without sharing your personal details.</p>
+        </div>
+        <a class="btn btn-primary" href="#job-profile" id="jobProfileLink" data-i18n="jobs.profile_cta">Set my preferred areas</a>
+      </header>
+
+      <div class="alert alert-info" role="note" data-i18n="jobs.verification_note">
+        Only openings published by authorised government staff are shown. This
+        directory does not guarantee employment or verify an employer.
+      </div>
+
+      <section class="card" aria-labelledby="searchTitle">
+        <h2 id="searchTitle" data-i18n="jobs.search_title">Find local work</h2>
+        <div class="jobs-search">
+          <div class="field"><label for="jobQuery" data-i18n="jobs.search">Search</label><input id="jobQuery" type="search" data-i18n-ph="jobs.search_ph" placeholder="Job title, organisation or skill" /></div>
+          <div class="field"><label for="jobArea" data-i18n="jobs.area">Preferred area</label><select id="jobArea"><option value="" data-i18n="jobs.all_areas">All areas</option></select></div>
+          <div class="field"><label for="jobType" data-i18n="jobs.type">Employment type</label><select id="jobType"><option value="" data-i18n="common.all">All</option><option value="Full-time" data-i18n="jobs.employment.full_time">Full-time</option><option value="Part-time" data-i18n="jobs.employment.part_time">Part-time</option><option value="Contract" data-i18n="jobs.employment.contract">Contract</option><option value="Internship" data-i18n="jobs.employment.internship">Internship</option></select></div>
+          <div class="field"><label for="jobMode" data-i18n="jobs.mode">Work mode</label><select id="jobMode"><option value="" data-i18n="common.all">All</option><option value="On-site" data-i18n="jobs.work.on_site">On-site</option><option value="Hybrid" data-i18n="jobs.work.hybrid">Hybrid</option><option value="Remote" data-i18n="jobs.work.remote">Remote</option></select></div>
+        </div>
+        <div class="jobs-toolbar">
+          <p id="jobCount" class="small muted" role="status"></p>
+          <button class="btn btn-outline btn-sm" id="jobSearch" type="button" data-i18n="common.search">Search</button>
+        </div>
+      </section>
+
+      <section class="jobs-results" id="jobResults" aria-live="polite"></section>
+
+      <section class="card job-profile-private hidden" id="job-profile">
+        <h2 data-i18n="jobs.profile_title">My job-seeker preferences</h2>
+        <p class="small muted" data-i18n="jobs.profile_note">
+          Optional. This information is private and is shown only to authorised
+          government staff after you sign in. It is not published on this page.
+        </p>
+        <div id="jobProfileStatus" role="status"></div>
+        <form id="jobProfileForm" class="job-profile-form">
+          <div class="field"><label for="preferredAreas" data-i18n="jobs.preferred_areas">Preferred areas (comma-separated)</label><input id="preferredAreas" required maxlength="500" data-i18n-ph="jobs.areas_ph" placeholder="Sholinganallur, Perungudi" /></div>
+          <div class="field"><label for="jobSkills" data-i18n="jobs.skills">Skills</label><textarea id="jobSkills" rows="3" required maxlength="1000"></textarea></div>
+          <div class="grid grid-2">
+            <div class="field"><label for="jobEducation" data-i18n="jobs.education">Education (optional)</label><input id="jobEducation" maxlength="255" /></div>
+            <div class="field"><label for="jobStatus" data-i18n="jobs.employment_status">Employment status</label><select id="jobStatus"><option value="Seeking work" data-i18n="jobs.status.seeking">Seeking work</option><option value="Open to opportunities" data-i18n="jobs.status.open">Open to opportunities</option><option value="Employed" data-i18n="jobs.status.employed">Employed</option></select></div>
+          </div>
+          <div class="field"><label for="jobExperience" data-i18n="jobs.experience">Experience (optional)</label><textarea id="jobExperience" rows="3" maxlength="2000"></textarea></div>
+          <button class="btn btn-primary" type="submit" id="jobProfileSave" data-i18n="jobs.save_profile">Save private preferences</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/auth.js?v=20261215b"></script>
+  <script src="js/i18n.js?v=20261215c"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/local-jobs.js?v=20261215i"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+.jobs-page { min-width: 0; }
+.jobs-heading, .jobs-toolbar, .jobs-card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.jobs-heading p, .jobs-toolbar p { margin: 0; }
+.jobs-toolbar { margin-bottom: 18px; }
+.jobs-search { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(150px, 1fr)); gap: 12px; }
+.jobs-search .field { margin: 0; }
+.jobs-results { display: grid; gap: 14px; }
+.job-card { min-width: 0; }
+.job-card h2 { margin: 0; font-size: 1.2rem; }
+.job-meta, .job-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.job-meta .badge { white-space: normal; }
+.job-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.job-areas { color: var(--text-soft); }
+.job-profile-form { display: grid; gap: 12px; }
+.job-profile-form .grid { margin: 0; }
+.job-profile-private { max-width: 720px; }
+.jobs-empty { text-align: center; padding: 28px 16px; color: var(--muted); }
+.jobs-admin-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.jobs-admin-grid .card { min-width: 0; }
+.jobs-admin-list { display: grid; gap: 12px; }
+.jobs-admin-list .list-item { overflow-wrap: anywhere; }
+@media (max-width: 920px) {
+  .jobs-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jobs-admin-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .jobs-search { grid-template-columns: 1fr; }
+  .jobs-heading .btn { width: 100%; }
+}

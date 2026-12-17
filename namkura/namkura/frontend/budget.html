@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Budgets â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+</head>
+<body data-page-title="page.budget">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 data-i18n="budget.title">Project Budgets</h1>
+      <p class="lead" data-i18n="budget.subtitle">Where is our public money going?</p>
+      <p class="muted small" data-i18n="budget.intro">
+        Works and construction projects in the pilot area, with the budget figures
+        that have been published for each one.
+      </p>
+
+      <!-- Honest framing first: what the numbers are, and what they are not. -->
+      <div class="card budget-notes" role="note" aria-labelledby="budgetNotesTitle">
+        <h3 id="budgetNotesTitle" class="sr-only" data-i18n="budget.notes_title">How to read these figures</h3>
+        <ul class="small">
+          <li data-i18n="budget.note_currency">All amounts are in Indian Rupees (â‚¹).</li>
+          <li data-i18n="budget.note_three">Sanctioned, released and spent are three different facts and are shown separately.</li>
+          <li data-i18n="budget.note_difference">A difference between them is not proof of wrongdoing. Many lawful reasons exist, and this app does not judge them.</li>
+          <li data-i18n="budget.note_missing">When a figure has not been published the row reads "Not available" â€” it never reads zero.</li>
+          <li data-i18n="budget.note_demo">Rows marked as samples are demonstration data created by this prototype, never government information.</li>
+          <li data-i18n="budget.note_source">Every published row keeps the source a human entered, so a figure can always be checked at its origin.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="filters">
+          <div class="field"><label for="fSearch" data-i18n="common.search">Search</label>
+            <input type="text" id="fSearch" data-i18n-ph="budget.search_ph" placeholder="Project title, locality or agency" /></div>
+          <div class="field"><label for="fCategory" data-i18n="filter.category">Category</label><select id="fCategory"></select></div>
+          <div class="field"><label for="fStatus" data-i18n="budget.f_status">Status</label><select id="fStatus"></select></div>
+          <div class="field"><label for="fLocality" data-i18n="filter.locality">Locality</label><select id="fLocality"></select></div>
+          <div class="field"><label for="fDemo" data-i18n="budget.show_samples">Include sample records</label>
+            <select id="fDemo">
+              <option value="1" data-i18n="budget.samples_yes">Samples included</option>
+              <option value="0" data-i18n="budget.samples_no">Samples hidden</option>
+            </select></div>
+          <div class="field"><label for="fSort" data-i18n="budget.sort">Sort by</label>
+            <select id="fSort">
+              <option value="recent" data-i18n="budget.sort_recent">Most recently updated</option>
+              <option value="amount" data-i18n="budget.sort_amount">Largest sanctioned amount</option>
+              <option value="locality" data-i18n="budget.sort_locality">Locality</option>
+            </select></div>
+        </div>
+        <p class="small muted" id="budgetSummary" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="budgetList" class="budget-grid" aria-live="polite"></div>
+      <p class="center muted hidden" id="budgetEmpty" data-i18n="budget.empty">No projects match these filters.</p>
+      <div id="budgetError"></div>
+
+      <!-- Staff / admin management. Hidden for citizens, but the API checks the
+           role too, so hiding this never *grants* anything. -->
+      <section class="card budget-admin hidden" id="budgetAdmin" style="margin-top:24px">
+        <h2 data-i18n="budget.admin_title">Publish a project budget</h2>
+        <p class="small muted" data-i18n="budget.admin_hint">
+          Government staff and administrators add records here. Every save is written to the
+          audit log with the account and time. Leave a figure blank when it is not published â€”
+          blank means "Not available", not zero.
+        </p>
+        <form id="projectForm" class="grid grid-2" autocomplete="off">
+          <input type="hidden" id="pId" />
+          <div class="field"><label for="pTitle" data-i18n="budget.field_title">Project title</label>
+            <input id="pTitle" required maxlength="200" /></div>
+          <div class="field"><label for="pRef" data-i18n="budget.field_reference">Reference / work order number</label>
+            <input id="pRef" maxlength="64" data-i18n-ph="budget.field_reference_ph" placeholder="Optional" /></div>
+          <div class="field"><label for="pCategory" data-i18n="budget.f_category">Category</label>
+            <select id="pCategory" required></select></div>
+          <div class="field"><label for="pStatus" data-i18n="budget.f_status">Status</label>
+            <select id="pStatus" required></select></div>
+          <div class="field"><label for="pLocality" data-i18n="budget.f_locality">Locality</label>
+            <input id="pLocality" maxlength="120" /></div>
+          <div class="field"><label for="pAgency" data-i18n="budget.f_agency">Executing agency</label>
+            <input id="pAgency" maxlength="160" /></div>
+          <div class="field"><label for="pContractor" data-i18n="budget.f_contractor">Contractor (as published)</label>
+            <input id="pContractor" maxlength="200" /></div>
+          <div class="field"><label for="pFY" data-i18n="budget.f_fy">Financial year</label>
+            <input id="pFY" maxlength="20" placeholder="2026-27" /></div>
+          <div class="field money"><label for="pSanctioned" data-i18n="budget.f_sanctioned">Sanctioned amount (â‚¹)</label>
+            <input id="pSanctioned" inputmode="numeric" /></div>
+          <div class="field money"><label for="pReleased" data-i18n="budget.f_released">Released amount (â‚¹)</label>
+            <input id="pReleased" inputmode="numeric" /></div>
+          <div class="field money"><label for="pSpent" data-i18n="budget.f_spent">Spent amount (â‚¹)</label>
+            <input id="pSpent" inputmode="numeric" /></div>
+          <div class="field"><label for="pPct" data-i18n="budget.f_completion">Physical completion (%)</label>
+            <input id="pPct" inputmode="numeric" min="0" max="100" /></div>
+          <div class="field span-2"><label for="pDesc" data-i18n="budget.f_description">Description</label>
+            <textarea id="pDesc" maxlength="2000"></textarea></div>
+          <div class="field"><label for="pSource" data-i18n="budget.f_source">Source (where this was published)</label>
+            <input id="pSource" maxlength="200" required /></div>
+          <div class="field"><label for="pSourceUrl" data-i18n="budget.f_source_url">Source link</label>
+            <input id="pSourceUrl" maxlength="400" placeholder="https://" /></div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="pVerified" /> <span data-i18n="budget.checked">Figure checked against the source</span></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="pSave" data-i18n="budget.save">Save project</button>
+            <button type="button" class="btn btn-ghost hidden" id="pCancel" data-i18n="common.cancel">Cancel</button>
+            <button type="button" class="btn btn-danger hidden" id="pDelete" data-i18n="budget.delete">Delete</button>
+          </div>
+          <p class="small muted span-2" id="formNote"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/auth.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/budget.js?v=20261028i"></script>
+</body>
+</html>

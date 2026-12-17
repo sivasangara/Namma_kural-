@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Problem Map — NammaSolution</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <!-- Leaflet is vendored locally (frontend/vendor/) so the map works offline. -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .map-shell { display: grid; grid-template-columns: 300px 1fr; gap: 0; height: calc(100vh - 66px); }
+    .map-side { border-right: 1px solid var(--border); background: #fff; overflow-y: auto; padding: 16px; }
+    #liveMap { height: 100%; width: 100%; }
+    @media (max-width: 860px) {
+      .map-shell { grid-template-columns: 1fr; height: auto; }
+      .map-side { border-right: 0; border-bottom: 1px solid var(--border); }
+      #liveMap { height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="map-shell">
+    <aside class="map-side">
+      <h2 style="font-size:1.2rem" data-i18n="map.title">Live Problem Map</h2>
+      <p class="small muted">Markers are public-safe: no citizen contact details are shown.</p>
+
+      <div class="field"><label data-i18n="filter.category">Category</label><select id="fCategory"></select></div>
+      <div class="field"><label data-i18n="filter.severity">Severity</label><select id="fSeverity"></select></div>
+      <div class="field"><label data-i18n="filter.status">Status</label><select id="fStatus"></select></div>
+      <div class="field"><label data-i18n="filter.locality">Locality</label><select id="fLocality"></select></div>
+      <button class="btn btn-outline btn-sm btn-block" id="resetFilters">Reset filters</button>
+
+      <div class="map-legend" style="margin-top:16px">
+        <span><span class="dot dot-High"></span>High</span>
+        <span><span class="dot dot-Medium"></span>Medium</span>
+        <span><span class="dot dot-Low"></span>Low</span>
+      </div>
+      <div id="count" class="small muted" style="margin-top:10px"></div>
+    </aside>
+    <div id="liveMap"></div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const CATS = ["Road","Garbage","Water","Drainage","Street Light","Tree","Public Safety","Other"];
+    const SEVS = ["High","Medium","Low"];
+    const STATS = ["Reported","Verified","Assigned","In Progress","Resolved","Rejected"];
+    let mm;
+
+    function opts(sel, arr, labelFn) {
+      sel.innerHTML = `<option value="">${I18N.t("filter.all")}</option>` +
+        arr.map(v => `<option value="${v}">${labelFn ? labelFn(v) : v}</option>`).join("");
+    }
+
+    async function load() {
+      const params = {};
+      ["fCategory","fSeverity","fStatus","fLocality"].forEach(id => {
+        const v = $(id).value; if (v) params[id.slice(1)] = v;
+      });
+      // map endpoint expects category/severity/status/locality
+      const q = {};
+      if (params.fCategory) q.category = params.fCategory;
+      if (params.fSeverity) q.severity = params.fSeverity;
+      if (params.fStatus) q.status = params.fStatus;
+      if (params.fLocality) q.locality = params.fLocality;
+      const items = await API.mapMarkers(q);
+      $("count").textContent = items.length + " complaint(s) shown";
+      mm.render(items, (it) => {
+        mm.leaflet.setView([it.latitude, it.longitude], 17);
+      });
+    }
+
+    function popup(it) {
+      return `<div style="min-width:180px">
+        <strong>${NS.esc(it.complaint_code)}</strong> ${it.is_demo ? '<span class="tag-demo">Demo</span>' : ''}<br/>
+        ${I18N.t("cat."+it.category)||it.category} · ${NS.esc(it.locality||"")}<br/>
+        ${NS.sevBadge(it.severity)} ${NS.statusBadge(it.status)}<br/>
+        <span class="small muted">${NS.fmtDate(it.created_at)}</span><br/>
+        <a href="track.html?code=${encodeURIComponent(it.complaint_code)}">Track →</a>
+      </div>`;
+    }
+
+    async function init() {
+      mm = NSMap.markerMap("liveMap", { popup });
+      opts($("fCategory"), CATS, v => I18N.t("cat."+v)||v);
+      opts($("fSeverity"), SEVS, v => I18N.t("sev."+v)||v);
+      opts($("fStatus"), STATS);
+      // locality options from markers
+      try {
+        const all = await API.mapMarkers();
+        const locs = [...new Set(all.map(a => a.locality).filter(Boolean))].sort();
+        opts($("fLocality"), locs);
+      } catch (e) { opts($("fLocality"), []); }
+      ["fCategory","fSeverity","fStatus","fLocality"].forEach(id => $(id).addEventListener("change", load));
+      $("resetFilters").addEventListener("click", () => {
+        ["fCategory","fSeverity","fStatus","fLocality"].forEach(id => $(id).value = "");
+        load();
+      });
+      document.addEventListener("ns:rerender", load);
+      load();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  </script>
+</body>
+</html>

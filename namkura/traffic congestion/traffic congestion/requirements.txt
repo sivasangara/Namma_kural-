@@ -1,0 +1,17 @@
+osmnx>=1.9.3,<2.1
+networkx>=3.2
+geopandas>=0.14
+shapely>=2.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+lightgbm>=4.3
+shap>=0.45
+matplotlib>=3.8
+joblib>=1.4
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pytest>=8.2
+httpx>=0.27
+requests>=2.31

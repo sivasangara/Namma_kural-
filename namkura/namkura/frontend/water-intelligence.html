@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Intelligence — Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <link rel="stylesheet" href="css/water-intelligence.css?v=20261215d" />
+</head>
+<body data-page-title="page.water_intelligence">
+  <div id="site-header"></div>
+  <main class="section">
+    <div class="container water-page">
+      <header class="water-heading">
+        <div>
+          <h1 data-i18n="water.title">Water Intelligence</h1>
+          <p data-i18n="water.intro">Water availability, community reports and early-warning readiness.</p>
+        </div>
+        <a class="btn btn-primary" href="#water-report" data-i18n="water.report_cta">Report a water issue</a>
+      </header>
+
+      <div id="waterLoadStatus" class="alert alert-info" role="status" aria-live="polite">
+        <span data-i18n="water.loading">Loading water intelligence…</span>
+      </div>
+      <div id="waterDataNotice" class="alert alert-warn" hidden></div>
+      <div id="waterError" class="alert alert-error" role="alert" hidden></div>
+
+      <section aria-labelledby="availabilityTitle">
+        <div class="water-section-head">
+          <div>
+            <h2 id="availabilityTitle" data-i18n="water.availability_title">Water availability overview</h2>
+            <p class="small muted" data-i18n="water.availability_note">Sensor measurements and citizen reports are shown as separate data types.</p>
+          </div>
+          <span id="waterUpdated" class="small muted"></span>
+        </div>
+        <p id="waterSourceNote" class="small muted water-source-note"></p>
+        <div class="grid grid-3 water-stats">
+          <article class="card stat"><div class="label" data-i18n="water.availability_status">Availability status</div><div class="value water-value" id="availabilityStatus">—</div><span class="small muted" data-i18n="water.measurement_unavailable">Verified measurement unavailable</span></article>
+          <article class="card stat"><div class="label" data-i18n="water.reservoir_level">Reservoir storage</div><div class="value water-value" id="reservoirLevel">—</div><span class="small muted" id="reservoirNote"></span></article>
+          <article class="card stat"><div class="label" data-i18n="water.groundwater_level">Groundwater level</div><div class="value water-value" id="groundwaterLevel">—</div><span class="small muted" data-i18n="water.no_sensor">No connected sensor</span></article>
+          <article class="card stat"><div class="label" data-i18n="water.rainfall">Latest rainfall</div><div class="value water-value" id="rainfallAmount">—</div><span class="small muted" id="rainfallNote"></span></article>
+          <article class="card stat"><div class="label" data-i18n="water.consumption">Daily consumption</div><div class="value water-value" id="consumptionAmount">—</div><span class="small muted" data-i18n="water.no_usage">No connected usage history</span></article>
+          <article class="card stat accent-blue"><div class="label" data-i18n="water.active_reports">Active water reports</div><div class="value water-value" id="waterReportCount">0</div><span class="small muted" data-i18n="water.nondemo_reports">Non-demo reports in this system</span></article>
+        </div>
+        <article class="card water-reservoir-card">
+          <div class="card-head">
+            <div><h2 data-i18n="water.reservoir_breakdown_title">Four-reservoir storage</h2><p class="small muted" data-i18n="water.reservoir_breakdown_note">Latest historical values in million cubic feet.</p></div>
+          </div>
+          <div id="reservoirBreakdown" class="water-reservoir-grid"></div>
+        </article>
+      </section>
+
+      <section class="grid grid-2 water-lower">
+        <article class="card" aria-labelledby="predictionTitle">
+          <div class="card-head">
+            <h2 id="predictionTitle" data-i18n="water.prediction_title">AI water scarcity prediction</h2>
+            <span class="badge badge-grey" data-i18n="water.forecast_unavailable_short">Forecast unavailable</span>
+          </div>
+          <p id="predictionMessage" class="small muted" data-i18n="water.checking_sources">Checking connected data sources…</p>
+          <div class="water-prediction-fields">
+            <div><span class="small muted" data-i18n="water.risk_7day">7-day risk</span><strong id="risk7" data-i18n="water.not_generated">Not generated</strong></div>
+            <div><span class="small muted" data-i18n="water.risk_15day">15-day risk</span><strong id="risk15" data-i18n="water.not_generated">Not generated</strong></div>
+            <div><span class="small muted" data-i18n="water.affected_locality">Affected locality</span><strong id="riskLocality" data-i18n="water.not_determined">Not determined</strong></div>
+            <div><span class="small muted" data-i18n="water.confidence">Confidence</span><strong id="riskConfidence" data-i18n="water.not_calculated">Not calculated</strong></div>
+            <div><span class="small muted" data-i18n="water.risk_period">Expected risk period</span><strong id="riskPeriod" data-i18n="water.not_determined">Not determined</strong></div>
+          </div>
+          <div class="water-factors"><strong data-i18n="water.main_factors">Main factors</strong><ul id="riskFactors"><li data-i18n="water.not_available">Not available</li></ul></div>
+          <p class="small muted" data-i18n="water.prediction_note">No forecast is generated without sufficient verified historical measurements. Citizen complaints are not treated as reservoir, rainfall or consumption data.</p>
+        </article>
+
+        <article class="card" aria-labelledby="alertsTitle">
+          <div class="card-head"><h2 id="alertsTitle" data-i18n="water.alert_title">Three-level alert protocol</h2></div>
+          <div class="water-alert-list">
+            <div class="water-alert green"><span class="badge badge-green" data-i18n="water.green">GREEN</span><span data-i18n="water.green_desc">Normal water availability — requires verified measurements.</span></div>
+            <div class="water-alert orange"><span class="badge badge-orange" data-i18n="water.orange">ORANGE</span><span data-i18n="water.orange_desc">Potential shortage — advise conservation after confirmation.</span></div>
+            <div class="water-alert red"><span class="badge badge-red" data-i18n="water.red">RED</span><span data-i18n="water.red_desc">Critical risk — authorities should take preventive action.</span></div>
+          </div>
+          <p id="alertState" class="small muted" role="status"></p>
+          <div id="localityAlerts" class="small"></div>
+        </article>
+      </section>
+
+      <section class="grid grid-2 water-lower">
+        <article class="card">
+          <div class="card-head">
+            <div><h2 data-i18n="water.map_title">Area-wise water reports</h2><p class="small muted" data-i18n="water.map_note">Markers are citizen reports, not verified risk zones or storage facilities.</p></div>
+            <div class="field water-filter"><label for="waterLocalityFilter" data-i18n="water.locality">Locality</label><select id="waterLocalityFilter"><option value="" data-i18n="water.all_areas">All available areas</option></select></div>
+          </div>
+          <div id="waterMap" class="water-map" aria-label="Map of citizen-reported water issues" data-i18n-aria="water.map_aria"></div>
+          <div class="map-legend"><span><span class="dot" style="background:#12468f"></span><span data-i18n="water.water_complaint">Water complaint</span></span></div>
+          <div id="waterMapStatus" class="small muted" role="status"></div>
+        </article>
+
+        <article class="card">
+          <h2 data-i18n="water.trend_title">Reservoir storage trend</h2>
+          <p class="small muted" data-i18n="water.trend_note">Latest 30 days from the historical Chennai dataset.</p>
+          <div id="consumptionTrend" class="water-empty-state" role="status"></div>
+          <h3 class="water-subhead" data-i18n="water.recommendations_title">Preparedness recommendations</h3>
+          <p id="recommendationNote" class="small muted"></p>
+          <ul id="recommendationList" class="water-recommendations"></ul>
+        </article>
+      </section>
+
+      <section class="card water-lower" id="water-report" aria-labelledby="reportTitle">
+        <div class="card-head">
+          <div><h2 id="reportTitle" data-i18n="water.form_title">Report a water shortage or service issue</h2><p class="small muted" data-i18n="water.form_note">Submissions use Namma Kural’s existing complaint ID, database, notifications and tracking workflow.</p></div>
+        </div>
+        <div id="waterSubmitStatus" role="status" aria-live="polite"></div>
+        <div id="waterReportSuccess" class="alert alert-success" hidden></div>
+        <form id="waterReportForm">
+          <div class="grid grid-2">
+            <div class="field"><label for="waterReporterName" data-i18n="water.name">Your name</label><input id="waterReporterName" name="name" type="text" maxlength="160" autocomplete="name" required /></div>
+            <div class="field"><label for="waterReporterMobile" data-i18n="water.mobile">Mobile number</label><input id="waterReporterMobile" name="mobile" type="tel" minlength="6" maxlength="20" autocomplete="tel" required /></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="field"><label for="waterIssueType" data-i18n="water.issue_type">Issue type</label><select id="waterIssueType" required>
+              <option value="No water supply" data-i18n="water.issue.no_supply">No water supply</option>
+              <option value="Low water pressure" data-i18n="water.issue.low_pressure">Low water pressure</option>
+              <option value="Irregular water supply" data-i18n="water.issue.irregular">Irregular water supply</option>
+              <option value="Dry public water tap" data-i18n="water.issue.dry_tap">Dry public water tap</option>
+              <option value="Groundwater depletion" data-i18n="water.issue.groundwater">Groundwater depletion</option>
+              <option value="Water leakage or wastage" data-i18n="water.issue.leakage">Water leakage or wastage</option>
+            </select></div>
+            <div class="field"><label for="waterLocality" data-i18n="water.locality">Locality</label><select id="waterLocality" required><option value="" data-i18n="water.select_locality">Select a locality</option></select></div>
+          </div>
+          <div class="field"><label for="waterDescription" data-i18n="water.description">Description</label><textarea id="waterDescription" minlength="5" maxlength="1000" required placeholder="Describe what you observed and when it started." data-i18n-ph="water.description_placeholder"></textarea>
+            <button type="button" class="btn btn-outline btn-sm water-voice" id="waterVoiceButton" hidden data-i18n="water.voice">🎙 Dictate description</button></div>
+          <div class="grid grid-2 water-location-inputs">
+            <div class="field"><label for="waterLatitude" data-i18n="water.latitude">Latitude</label><input id="waterLatitude" type="number" step="any" min="-90" max="90" required /></div>
+            <div class="field"><label for="waterLongitude" data-i18n="water.longitude">Longitude</label><input id="waterLongitude" type="number" step="any" min="-180" max="180" required /></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="waterGpsButton" data-i18n="water.use_gps">Use my current location</button>
+          <p class="small muted" id="waterGpsStatus" role="status"></p>
+          <div class="field"><label for="waterPhoto" data-i18n="water.photo">Optional photograph</label><input id="waterPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif" /></div>
+          <button class="btn btn-primary" type="submit" id="waterSubmitButton" data-i18n="water.submit">Submit water report</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/auth.js?v=20261215b"></script>
+  <script src="js/i18n.js?v=20261215d"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/map.js?v=20261030c"></script>
+  <script src="js/water-intelligence.js?v=20261215d"></script>
+</body>
+</html>

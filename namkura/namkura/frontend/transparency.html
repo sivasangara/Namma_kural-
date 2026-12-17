@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Transparency â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- Public page: anyone may read it, with or without an account. Only an
+       administrator can change what is published, and that lives on the
+       configuration page (also enforced by the API). -->
+</head>
+<body data-page-title="page.transparency">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h1 data-i18n="tp.title">Civic transparency</h1>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" id="tpRefresh" type="button" data-i18n="common.refresh">Refresh</button>
+        </div>
+      </div>
+      <p class="muted" data-i18n="tp.intro">
+        One scorecard for the complaints recorded on this system, computed from
+        the database at the moment you loaded the page. It is a summary of what
+        this prototype holds â€” not an official government report.
+      </p>
+
+      <div class="alert alert-info" role="note">
+        <span data-i18n="tp.honesty">
+          Nothing here has been confirmed by a government department. Citizens
+          report problems themselves, and the counts describe the records this
+          site holds, not what any department has accepted or completed.
+        </span>
+      </div>
+
+      <div id="tpNotice"></div>
+
+      <div id="tpUnpublished" class="state-box" style="margin-top:16px" hidden>
+        <div class="state-title" data-i18n="tp.off_title">Scorecard not published</div>
+        <div data-i18n="tp.off_body">
+          An administrator has switched this scorecard off, so no figures are
+          being published right now. Nothing has been deleted â€” the counts are
+          simply not being shown. Refresh, or ask the department's
+          administrator to publish it again.
+        </div>
+      </div>
+
+      <!-- Hidden until the figures arrive: an empty table would look like a
+           period with nothing in it, which is a claim, not a loading state. -->
+      <div id="tpBody" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.period_title">Reporting period</h2>
+          </div>
+          <div class="kv" id="tpPeriod"></div>
+          <p class="small muted" style="margin-top:10px" data-i18n="tp.period_note">
+            Dates are stored in UTC. "Your time" is how the same instant looks on
+            your device, shown so a reader in any zone can check the window.
+          </p>
+        </div>
+
+        <div id="tpSample" class="alert alert-warn" role="note" style="margin-top:16px" hidden>
+          <span data-i18n="tp.sample_warning">
+            This period contains sample records created for this prototype. They
+            are counted like every other record, so these figures describe
+            demonstration data and are not government information.
+          </span>
+        </div>
+
+        <div id="tpCards" class="grid grid-4" style="margin:20px 0"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.rate_title">Key figures</h2>
+          </div>
+          <div class="kv" id="tpRates"></div>
+          <p class="small muted" style="margin-top:10px" data-i18n="tp.rate_note">
+            A blank figure means the data needed for it is not in the database, so
+            it is shown as "Not available" instead of zero. Zero would be a claim.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.status_title">By status and category</h2>
+          </div>
+          <div class="grid grid-2">
+            <div>
+              <h3 data-i18n="tp.col_status">Status</h3>
+              <div class="table-wrap">
+                <table class="data">
+                  <caption class="sr-only" data-i18n="tp.caption_status">
+                    Complaints in the period grouped by their current status
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="tp.col_name">Name</th>
+                      <th scope="col" data-i18n="tp.col_count">Count</th>
+                      <th scope="col" data-i18n="tp.col_share">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tpStatusRows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3 data-i18n="tp.col_category">Category</h3>
+              <div class="table-wrap">
+                <table class="data">
+                  <caption class="sr-only" data-i18n="tp.caption_category">
+                    Complaints in the period grouped by category
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="tp.col_name">Name</th>
+                      <th scope="col" data-i18n="tp.col_count">Count</th>
+                      <th scope="col" data-i18n="tp.col_share">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tpCategoryRows"></tbody>
+                </table>
+              </div>
+              <h3 style="margin-top:16px" data-i18n="tp.col_severity">Severity</h3>
+              <div class="table-wrap">
+                <table class="data">
+                  <caption class="sr-only" data-i18n="tp.caption_severity">
+                    Complaints in the period grouped by severity
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="tp.col_name">Name</th>
+                      <th scope="col" data-i18n="tp.col_count">Count</th>
+                      <th scope="col" data-i18n="tp.col_share">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tpSeverityRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.dept_title">By department record</h2>
+          </div>
+          <p class="small muted" data-i18n="tp.dept_note">
+            The department shown here is the internal record this system assigns.
+            It is not a statement that a government department received the
+            complaint. These rows are not a ranking and are not a performance
+            judgement on any person.
+          </p>
+          <div id="tpDeptHidden" class="state-box" hidden>
+            <div class="state-title" data-i18n="tp.section_hidden_title">Section not published</div>
+            <div data-i18n="tp.section_hidden_dept">An administrator has chosen not to publish the department breakdown.</div>
+          </div>
+          <div class="table-wrap" id="tpDeptWrap">
+            <table class="data">
+              <caption class="sr-only" data-i18n="tp.caption_dept">
+                Complaints in the period grouped by the internal department record
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="tp.col_name">Name</th>
+                  <th scope="col" data-i18n="tp.col_assigned">Assigned</th>
+                  <th scope="col" data-i18n="tp.col_open">Open</th>
+                  <th scope="col" data-i18n="tp.col_resolved">Resolved</th>
+                  <th scope="col" data-i18n="tp.col_overdue">Past target</th>
+                  <th scope="col" data-i18n="tp.col_in_time">Resolved in time</th>
+                  <th scope="col" data-i18n="tp.col_median">Median hours</th>
+                </tr>
+              </thead>
+              <tbody id="tpDeptRows"></tbody>
+            </table>
+            <p class="state-box" id="tpDeptEmpty" hidden>
+              <span class="state-title" data-i18n="tp.dept_empty_title">No records in this period</span><br />
+              <span data-i18n="tp.dept_empty">No complaint carries a department record for the selected window.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.area_title">By area</h2>
+          </div>
+          <p class="small muted" data-i18n="tp.area_note">
+            Area is the locality label on the complaint, not an address. No
+            street, house number or coordinate is published on this page.
+          </p>
+          <div id="tpAreaHidden" class="state-box" hidden>
+            <div class="state-title" data-i18n="tp.section_hidden_title">Section not published</div>
+            <div data-i18n="tp.section_hidden_area">An administrator has chosen not to publish the area breakdown.</div>
+          </div>
+          <div class="table-wrap" id="tpAreaWrap">
+            <table class="data">
+              <caption class="sr-only" data-i18n="tp.caption_area">
+                Complaints in the period grouped by locality
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="tp.col_name">Name</th>
+                  <th scope="col" data-i18n="tp.col_reports">Reports</th>
+                  <th scope="col" data-i18n="tp.col_resolved">Resolved</th>
+                  <th scope="col" data-i18n="tp.col_open">Open</th>
+                  <th scope="col" data-i18n="tp.col_overdue">Past target</th>
+                </tr>
+              </thead>
+              <tbody id="tpAreaRows"></tbody>
+            </table>
+            <p class="state-box" id="tpAreaEmpty" hidden>
+              <span class="state-title" data-i18n="tp.area_empty_title">No records in this period</span><br />
+              <span data-i18n="tp.area_empty">No complaint in the window carries a locality label.</span>
+            </p>
+          </div>
+          <p class="small muted" id="tpAreaTruncated" hidden></p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.trend_title">By month</h2>
+          </div>
+          <div id="tpTrendHidden" class="state-box" hidden>
+            <div class="state-title" data-i18n="tp.section_hidden_title">Section not published</div>
+            <div data-i18n="tp.section_hidden_trend">An administrator has chosen not to publish the monthly trend.</div>
+          </div>
+          <div class="table-wrap" id="tpTrendWrap">
+            <table class="data">
+              <caption class="sr-only" data-i18n="tp.caption_trend">
+                Complaints received and resolved per calendar month
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="tp.col_month">Month</th>
+                  <th scope="col" data-i18n="tp.col_received">Received</th>
+                  <th scope="col" data-i18n="tp.col_resolved_month">Resolved in that month</th>
+                </tr>
+              </thead>
+              <tbody id="tpTrendRows"></tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin-top:8px" data-i18n="tp.trend_note">
+            A month showing zero received is a real zero for this system: no
+            complaint was recorded in it. It does not mean no problem occurred.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.dl_title">Service targets</h2>
+          </div>
+          <div class="kv" id="tpDeadlines"></div>
+          <p class="small muted" style="margin-top:10px" data-i18n="tp.dl_note">
+            A target date is an internal service goal set inside this prototype.
+            It is not a statutory period, and a complaint past its target is not
+            evidence of wrongdoing by anyone.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.fb_title">Citizen verdicts</h2>
+          </div>
+          <div class="kv" id="tpFeedback"></div>
+          <p class="small muted" style="margin-top:10px" data-i18n="tp.fb_note">
+            Only citizens who were asked and chose to answer appear here, so this
+            is their own account of a repair â€” not a survey of everyone affected.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.lim_title">What these figures cannot tell you</h2>
+          </div>
+          <ul id="tpLimitations" class="tp-list"></ul>
+          <p class="small muted" data-i18n="tp.lim_note">
+            This list is generated with the figures. When the data changes, an
+            item can appear or disappear â€” it is not fixed text.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.calc_title">How each figure is calculated</h2>
+          </div>
+          <p class="small muted" data-i18n="tp.calc_intro">
+            These are the rules the server applied. They are written as formulas
+            because a formula cannot be re-phrased into a claim the data does not
+            support.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="sr-only" data-i18n="tp.caption_calc">
+                The calculation rule behind every figure on this page
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="tp.col_metric">Metric</th>
+                  <th scope="col" data-i18n="tp.col_rule">Rule</th>
+                </tr>
+              </thead>
+              <tbody id="tpCalcRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 style="font-size:1.2rem" data-i18n="tp.privacy_title">What this page never shows</h2>
+          </div>
+          <ul class="tp-list">
+            <li data-i18n="tp.privacy_names">Names, phone numbers and e-mail addresses of the people who reported a problem</li>
+            <li data-i18n="tp.privacy_text">Complaint descriptions or photographs</li>
+            <li data-i18n="tp.privacy_exact">Exact locations, addresses or coordinates</li>
+            <li data-i18n="tp.privacy_accounts">Login accounts, roles, passwords or tokens</li>
+          </ul>
+          <p class="small muted" data-i18n="tp.privacy_note">
+            The page receives only grouped counts, so there is no record in it to
+            disclose. Individual complaints are only ever visible to the person who
+            reported them and to staff who sign in.
+          </p>
+        </div>
+
+        <p class="small muted" style="margin-top:16px" data-i18n="tp.demo_note">
+          Records marked "Demo Record" are this prototype's sample data. They are
+          counted, and they are labelled here, so a figure can never be read as an
+          official statement about a real place.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/auth.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/transparency.js?v=20261028i"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+INFO:     Started server process [8256]
+INFO:     Waiting for application startup.
+INFO nammaseolution: NammaSolution backend ready (db=sqlite, ai=prototype).
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60155 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60186 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60187 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60188 - "GET /budget.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60189 - "GET /my-activity.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60190 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60191 - "GET /js/assistant.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60192 - "GET /js/voice.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60193 - "GET /js/budget.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60194 - "GET /js/my_activity.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60195 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60196 - "GET /api/projects/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60197 - "GET /api/projects/999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60198 - "GET /api/projects?status=Ongoing HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60199 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60200 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60201 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60202 - "POST /api/admin/projects HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60203 - "POST /api/admin/projects HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60204 - "DELETE /api/admin/projects/4 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60205 - "GET /api/projects/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60206 - "POST /api/admin/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60208 - "POST /api/admin/projects HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:60209 - "POST /api/admin/projects HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:60210 - "PUT /api/admin/projects/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60211 - "DELETE /api/admin/projects/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60212 - "GET /api/projects/5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60213 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60214 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60215 - "GET /api/complaints/mine HTTP/1.1" 401 Unauthorized
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (853 bytes)
+INFO:     127.0.0.1:60216 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (836 bytes)
+INFO:     127.0.0.1:60219 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60221 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51652 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51653 - "GET /api/analytics HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51654 - "GET /api/admin/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51655 - "GET /account.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51656 - "GET /admin.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51657 - "GET /analytics.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51658 - "GET /budget.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51659 - "GET /dashboard.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51660 - "GET /data-sources.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51661 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51662 - "GET /login.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51663 - "GET /map.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51665 - "GET /my-activity.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51666 - "GET /register.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51667 - "GET /report.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51668 - "GET /reset.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51669 - "GET /respond.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51670 - "GET /track.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51671 - "GET /verify.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51672 - "GET /volunteer.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51675 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51676 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51677 - "GET /api/admin/accounts?limit=50 HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51678 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51679 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51681 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51682 - "GET /api/admin/accounts?limit=50 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:51683 - "GET /api/admin/complaints HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:51684 - "GET /api/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51685 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51686 - "GET /api/admin/accounts?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51687 - "POST /api/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51688 - "GET /api/complaints/NS-2026-0019 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51689 - "PUT /api/complaints/NS-2026-0019/status HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:51690 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51691 - "POST /api/complaints HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51692 - "GET /api/analytics HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53058 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53059 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53060 - "GET /budget.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53061 - "GET /my-activity.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53062 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53063 - "GET /js/assistant.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53064 - "GET /js/voice.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53065 - "GET /js/budget.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53066 - "GET /js/my_activity.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53067 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53068 - "GET /api/projects/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53069 - "GET /api/projects/999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53070 - "GET /api/projects?status=Ongoing HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53071 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53073 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53075 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53076 - "POST /api/admin/projects HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53077 - "POST /api/admin/projects HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53078 - "DELETE /api/admin/projects/4 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53079 - "GET /api/projects/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53080 - "POST /api/admin/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53081 - "POST /api/admin/projects HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:53082 - "POST /api/admin/projects HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:53083 - "PUT /api/admin/projects/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53085 - "DELETE /api/admin/projects/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53086 - "GET /api/projects/5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53087 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53088 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53089 - "GET /api/complaints/mine HTTP/1.1" 401 Unauthorized
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (646 bytes)
+INFO:     127.0.0.1:53090 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (826 bytes)
+INFO:     127.0.0.1:53092 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53095 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53096 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53097 - "GET /api/analytics HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53098 - "GET /api/admin/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53099 - "GET /account.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53100 - "GET /admin.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53101 - "GET /analytics.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53102 - "GET /budget.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53103 - "GET /dashboard.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53104 - "GET /data-sources.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53105 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53106 - "GET /login.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53107 - "GET /map.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53109 - "GET /my-activity.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53110 - "GET /register.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53111 - "GET /report.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53112 - "GET /reset.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53113 - "GET /respond.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53114 - "GET /track.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53115 - "GET /verify.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53116 - "GET /volunteer.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51360 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51393 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51394 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51395 - "GET /budget.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51396 - "GET /my-activity.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51397 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "GET /js/assistant.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51399 - "GET /js/voice.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51400 - "GET /js/budget.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51401 - "GET /js/my_activity.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51402 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51403 - "GET /api/projects/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51404 - "GET /api/projects/999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51405 - "GET /api/projects?status=Ongoing HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51406 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51407 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51408 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51409 - "POST /api/admin/projects HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51410 - "POST /api/admin/projects HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:51411 - "DELETE /api/admin/projects/4 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:51412 - "GET /api/projects/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51413 - "POST /api/admin/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51414 - "POST /api/admin/projects HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51415 - "POST /api/admin/projects HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51416 - "PUT /api/admin/projects/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51417 - "DELETE /api/admin/projects/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51419 - "GET /api/projects/5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51420 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51421 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51422 - "GET /api/complaints/mine HTTP/1.1" 401 Unauthorized
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (1027 bytes)
+INFO:     127.0.0.1:51424 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (738 bytes)
+INFO:     127.0.0.1:51427 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51431 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51432 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51433 - "GET /api/analytics HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51434 - "GET /api/admin/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51435 - "GET /account.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51436 - "GET /admin.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51437 - "GET /analytics.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "GET /budget.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51439 - "GET /dashboard.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51440 - "GET /data-sources.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51441 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51442 - "GET /login.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51443 - "GET /map.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51444 - "GET /my-activity.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51445 - "GET /register.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51446 - "GET /report.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51447 - "GET /reset.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51448 - "GET /respond.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51449 - "GET /track.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51450 - "GET /verify.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51451 - "GET /volunteer.html HTTP/1.1" 200 OK

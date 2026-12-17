@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <!-- Leaflet + Chart.js are vendored locally (frontend/vendor/) so the page works offline. -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- Authority area: requires an admin login (also enforced by the API). -->
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAdmin();</script>
+</head>
+<body data-page-title="page.analytics">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h1 data-i18n="analytics.title">Analytics</h1>
+        <a class="btn btn-outline btn-sm" href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a>
+      </div>
+      <div id="anNote" style="margin-bottom:16px"></div>
+
+      <div class="grid grid-4" style="margin-bottom:20px">
+        <div class="card stat"><div class="label" data-i18n="an.avg">Average Resolution Time</div><div class="value" id="avgRes">â€”</div></div>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom:20px">
+        <div class="card chart-card"><h3 data-i18n="an.category">Complaints by Category</h3><canvas id="chartCategory"></canvas></div>
+        <div class="card chart-card"><h3 data-i18n="an.severity">Complaints by Severity</h3><canvas id="chartSeverity"></canvas></div>
+        <div class="card chart-card"><h3 data-i18n="an.status">Complaints by Status</h3><canvas id="chartStatus"></canvas></div>
+        <div class="card chart-card"><h3 data-i18n="an.locality">Complaints by Locality</h3><canvas id="chartLocality"></canvas></div>
+      </div>
+
+      <div class="card chart-card" style="margin-bottom:20px"><h3 data-i18n="an.time">Complaints over Time</h3><canvas id="chartTime"></canvas></div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 data-i18n="an.hotspots">Problem Hotspots</h3>
+          <div id="hotspotMapWrap" class="hidden"><div id="hotspotMap" class="map-box" style="height:260px;margin-bottom:12px"></div></div>
+          <div id="hotspots" class="stack"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="an.recurring">Recurring Problem Detection</h3>
+          <p class="small muted" data-i18n="an.recurring_basis">Based on actual stored complaint records grouped by locality and category.</p>
+          <div id="recurring" class="stack"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/chartjs/chart.umd.min.js"></script>
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/map.js?v=20261028i"></script>
+  <script src="js/analytics.js?v=20261028i"></script>
+</body>
+</html>

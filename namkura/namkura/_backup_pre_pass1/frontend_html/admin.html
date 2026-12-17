@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Configuration — NammaSolution</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Authority area: requires an admin login (also enforced by the API). -->
+  <script src="js/auth.js"></script>
+  <script>Auth.requireAdmin();</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 data-i18n="nav.admin">Admin</h1>
+      <p class="muted">
+        Configure department routing and locality / ward reference data without changing application code.
+        Ward numbers should be entered from the current official Greater Chennai Corporation source.
+      </p>
+
+      <div class="card" style="margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2 style="font-size:1.2rem">Department Routing (Suggested Authority)</h2>
+          <button class="btn btn-primary btn-sm" id="addDept">+ Add department</button>
+        </div>
+        <div id="deptForm" style="margin:12px 0"></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Name</th><th>Category</th><th>Description</th><th>Active</th><th>Actions</th></tr></thead>
+            <tbody id="deptBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2 style="font-size:1.2rem">Locality / Zone / Ward Reference</h2>
+          <button class="btn btn-primary btn-sm" id="addLoc">+ Add locality</button>
+        </div>
+        <p class="small muted">Revenue taluk and GCC zone/ward are separate fields. Coordinates are approximate centroids used for offline locality labelling and the manual picker.</p>
+        <div id="locForm" style="margin:12px 0"></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Locality</th><th>Taluk</th><th>Zone</th><th>Ward</th><th>Lat, Lon</th><th>Actions</th></tr></thead>
+            <tbody id="locBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

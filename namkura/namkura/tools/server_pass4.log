@@ -1,0 +1,236 @@
+INFO:     Started server process [30192]
+INFO:     Waiting for application startup.
+INFO nammaseolution.scheduler: Background scheduler started (every 60s, owner=LAPTOP-AHTTKS27:5df16778).
+INFO nammaseolution: NammaSolution backend ready (db=sqlite, ai=prototype).
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54294 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54295 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61096 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61097 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61098 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61100 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61102 - "GET /api/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61103 - "GET /api/admin/transparency HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61104 - "GET /api/admin/transparency HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:61105 - "PUT /api/admin/transparency HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:61106 - "GET /api/admin/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61107 - "PUT /api/admin/transparency HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61108 - "PUT /api/admin/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61109 - "GET /api/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61110 - "PUT /api/admin/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61111 - "GET /api/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61112 - "GET /api/admin/audit-logs?action=transparency.settings_updated HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61113 - "PUT /api/admin/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61114 - "GET /api/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61115 - "PUT /api/admin/transparency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61116 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61117 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61118 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61119 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61120 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61121 - "PATCH /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61122 - "POST /api/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61123 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61124 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61125 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:61126 - "POST /api/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61127 - "PUT /api/complaints/NS-2026-0023/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61128 - "GET /api/complaints/NS-2026-0023/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61129 - "PUT /api/complaints/NS-2026-0022/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61131 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61132 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61133 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51421 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51423 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51426 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51428 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51432 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59270 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59273 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59274 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59277 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59278 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59280 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52096 - "GET /track.html?code=NS-2026-0001&cb=91 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52096 - "GET /js/i18n.js?v=20261028e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /js/api.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59076 - "GET /js/map.js?v=20261028e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58631 - "GET /js/tracking.js?v=20261028e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52096 - "GET /api/complaints/NS-2026-0001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59076 - "GET /api/tiles/14/11843/7598.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58631 - "GET /api/tiles/14/11842/7598.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /api/tiles/14/11842/7599.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63162 - "GET /api/tiles/14/11843/7599.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52096 - "GET /api/complaints/NS-2026-0001/notifications HTTP/1.1" 200 OK
+INFO nammaseolution.tiles: Tile upstream unreachable (SSLError) - serving cached/offline tiles.
+INFO:     127.0.0.1:57584 - "GET /api/tiles/16/47372/30397.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63162 - "GET /api/tiles/16/47372/30396.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52096 - "GET /api/tiles/16/47371/30396.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58631 - "GET /api/tiles/16/47371/30395.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59076 - "GET /api/tiles/16/47372/30395.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /api/tiles/16/47371/30397.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /api/tiles/15/23685/15197.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59076 - "GET /api/tiles/15/23685/15198.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59076 - "GET /api/tiles/15/23686/15197.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /api/tiles/15/23686/15198.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52178 - "GET /api/tiles/15/23684/15198.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58682 - "GET /api/tiles/15/23684/15197.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63450 - "GET /track.html?code=NS-2026-0001&cb=91 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:63450 - "GET /css/style.css?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56589 - "GET /js/i18n.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51186 - "GET /js/app.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57157 - "GET /js/api.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49847 - "GET /js/tracking.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49847 - "GET /api/complaints/NS-2026-0001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49847 - "GET /api/complaints/NS-2026-0001/notifications HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:49847 - "GET /login.html?next=track.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49847 - "GET /js/login.js?v=20261028e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61318 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61318 - "GET /css/style.css?v=20261024j HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59261 - "GET /js/api.js?v=20261024j HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64766 - "GET /js/i18n.js?v=20261024j HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61318 - "GET /api/admin/rapid-reports?scope=open HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59261 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64766 - "GET /api/admin/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54436 - "GET /account.html?cb=92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54436 - "GET /js/i18n.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53261 - "GET /js/account.js?v=20261028e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61911 - "GET /js/api.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52216 - "GET /js/auth.js?v=20261028e HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61911 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53261 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52216 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55612 - "PATCH /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55612 - "PATCH /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54882 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62587 - "GET /account.html?cb=93 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62587 - "GET /css/style.css?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64903 - "GET /css/fonts.css?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52955 - "GET /js/i18n.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51295 - "GET /js/auth.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50623 - "GET /js/app.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53578 - "GET /js/api.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64903 - "GET /js/voice.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50623 - "GET /js/assistant.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62587 - "GET /js/account.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50623 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52955 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62587 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61601 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49319 - "GET /deadlines.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49319 - "GET /js/auth.js?v=20261028f HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60859 - "GET /js/i18n.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57067 - "GET /js/deadlines.js?v=20261028f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59661 - "GET /js/api.js?v=20261028f HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60859 - "GET /api/admin/departments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60859 - "GET /api/deadlines/rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60859 - "GET /api/deadlines?limit=25&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57475 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57476 - "POST /api/complaints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57477 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58358 - "GET /track.html?code=NS-2026-0022&cb=94 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58358 - "GET /css/style.css?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49672 - "GET /css/fonts.css?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50603 - "GET /js/auth.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54785 - "GET /js/i18n.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58446 - "GET /js/api.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61554 - "GET /js/app.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49672 - "GET /js/voice.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58358 - "GET /js/assistant.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50603 - "GET /js/map.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58446 - "GET /js/tracking.js?v=20261028g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54785 - "GET /api/complaints/NS-2026-0022 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54785 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58446 - "GET /api/tiles/16/47374/30382.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49672 - "GET /api/tiles/16/47375/30381.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58358 - "GET /api/tiles/16/47374/30381.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50603 - "GET /api/tiles/16/47373/30381.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54785 - "GET /api/tiles/16/47375/30382.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61554 - "GET /api/tiles/16/47373/30382.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /track.html?code=NS-2026-0022&cb=95 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /css/style.css?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60969 - "GET /css/fonts.css?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49182 - "GET /js/auth.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "GET /js/i18n.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55174 - "GET /js/api.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64775 - "GET /js/app.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60969 - "GET /js/voice.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /js/assistant.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55174 - "GET /js/map.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /js/tracking.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "GET /api/complaints/NS-2026-0022 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60969 - "GET /api/tiles/16/47373/30381.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /api/tiles/16/47374/30382.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49182 - "GET /api/tiles/16/47373/30382.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58036 - "GET /api/tiles/16/47374/30381.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55174 - "GET /api/tiles/16/47375/30382.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64775 - "GET /api/tiles/16/47375/30381.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60969 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62333 - "GET /api/complaints/NS-2026-0022 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62333 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62333 - "GET /api/complaints/NS-2026-0022 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62333 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64346 - "GET /api/complaints/NS-2026-0022 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64346 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64346 - "GET /api/complaints/NS-2026-0022 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64346 - "GET /api/complaints/NS-2026-0022/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60338 - "GET /account.html?cb=96 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60338 - "GET /js/i18n.js?v=20261028h HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:63096 - "GET /js/account.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59559 - "GET /js/auth.js?v=20261028h HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64516 - "GET /js/api.js?v=20261028h HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59559 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63096 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64516 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64516 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62647 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62647 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63377 - "GET /login.html?cb=97 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63377 - "GET /js/login.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54356 - "GET /js/i18n.js?v=20261028h HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61887 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61887 - "GET /my-activity.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61887 - "GET /js/my_activity.js?v=20261028h HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61887 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61519 - "GET /account.html?cb=98 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61519 - "GET /js/account.js?v=20261028h HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64207 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61519 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64138 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50519 - "PATCH /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50519 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61899 - "PATCH /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61899 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54706 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54706 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60669 - "GET /account.html?cb=99 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60669 - "GET /css/style.css?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59927 - "GET /css/fonts.css?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52878 - "GET /js/i18n.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59927 - "GET /js/api.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60669 - "GET /js/auth.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52878 - "GET /js/app.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60669 - "GET /js/voice.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59927 - "GET /js/assistant.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52878 - "GET /js/account.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59927 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52878 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60669 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60669 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65349 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65349 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50948 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54963 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62640 - "GET /report.html?cb=99 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62640 - "GET /js/gps.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50174 - "GET /js/i18n.js?v=20261028i HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54528 - "GET /js/map.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62640 - "GET /js/report.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62640 - "GET /api/location/localities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50383 - "GET /dashboard.html?cb=99 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50383 - "GET /js/dashboard.js?v=20261028i HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54078 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60660 - "GET /api/admin/rapid-reports?scope=open HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50383 - "GET /api/admin/complaints HTTP/1.1" 200 OK

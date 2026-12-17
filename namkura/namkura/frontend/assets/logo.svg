@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Namma Kural logo">
+  <title>Namma Kural</title>
+  <!-- Location pin (place) -->
+  <path d="M32 4C21.5 4 13 12.5 13 23c0 13.2 16.1 33.1 17.8 35.2a1.6 1.6 0 0 0 2.4 0C35 56.1 51 36.2 51 23 51 12.5 42.5 4 32 4z" fill="#12468f"/>
+  <!-- Citizen (person) inside the pin -->
+  <circle cx="32" cy="19" r="5.2" fill="#ffffff"/>
+  <path d="M32 25.5c-5.2 0-9.2 3.3-9.2 7.4v1.4h18.4v-1.4c0-4.1-4-7.4-9.2-7.4z" fill="#ffffff"/>
+  <!-- Solution check mark -->
+  <circle cx="45" cy="45" r="13" fill="#12805c"/>
+  <path d="M39.4 45.3l3.9 3.9 7.6-8.1" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

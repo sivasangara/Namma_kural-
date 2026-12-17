@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Sources â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+</head>
+<body data-page-title="page.sources">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container" style="max-width:860px">
+      <h1 data-i18n="footer.sources">Data Sources</h1>
+      <p class="muted" data-i18n="ds.intro">
+        Namma Kural separates three kinds of information: official public references, open data, and
+        prototype data produced by this demo itself.
+      </p>
+      <p class="small muted"><span data-i18n="ds.labelling_a">Items that cannot be verified are labelled</span> <span class="tag-proto" data-i18n="common.prototype_data">Prototype Data</span> <span data-i18n="ds.labelling_b">or are configured in the admin panel.</span></p>
+
+      <ul class="src-list">
+        <li>
+          <strong data-i18n="ds.src1">Greater Chennai Corporation (GCC)</strong>
+          <div class="src-meta">
+            <span><span data-i18n="ds.type">Type</span>: <span data-i18n="ds.src1_type">Official â€” Municipal corporation</span></span>
+            <span><span data-i18n="ds.last_checked">Last checked</span>: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span><span data-i18n="ds.use">Used for</span>: <span data-i18n="ds.src1_use">Zone XV (Sholinganallur) zone/ward information.</span></span></div>
+          <a href="https://www.chennaicorporation.gov.in/" target="_blank" rel="noopener noreferrer">https://www.chennaicorporation.gov.in/</a>
+        </li>
+        <li>
+          <strong data-i18n="ds.src2">Chennai District Administration</strong>
+          <div class="src-meta">
+            <span><span data-i18n="ds.type">Type</span>: <span data-i18n="ds.src2_type">Official â€” District government</span></span>
+            <span><span data-i18n="ds.last_checked">Last checked</span>: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span><span data-i18n="ds.use">Used for</span>: <span data-i18n="ds.src2_use">Sholinganallur taluk administrative information.</span></span></div>
+          <a href="https://chennai.nic.in/" target="_blank" rel="noopener noreferrer">https://chennai.nic.in/</a>
+        </li>
+        <li>
+          <strong data-i18n="ds.src3">OpenStreetMap</strong>
+          <div class="src-meta">
+            <span><span data-i18n="ds.type">Type</span>: <span data-i18n="ds.src3_type">Open data â€” geographic</span></span>
+            <span><span data-i18n="ds.last_checked">Last checked</span>: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span><span data-i18n="ds.use">Used for</span>: <span data-i18n="ds.src3_use">Interactive map tiles and reverse geocoding (Nominatim).</span></span></div>
+          <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">https://www.openstreetmap.org/</a>
+        </li>
+        <li>
+          <strong data-i18n="ds.src4">OpenStreetMap Nominatim</strong>
+          <div class="src-meta">
+            <span><span data-i18n="ds.type">Type</span>: <span data-i18n="ds.src4_type">Open data â€” geocoding service</span></span>
+            <span><span data-i18n="ds.last_checked">Last checked</span>: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span><span data-i18n="ds.use">Used for</span>: <span data-i18n="ds.src4_use">Reverse geocoding coordinates to readable addresses.</span></span></div>
+          <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">https://nominatim.openstreetmap.org/</a>
+        </li>
+      </ul>
+
+      <div class="card" style="margin-top:20px">
+        <h3 data-i18n="ds.not_claimed">What is NOT claimed</h3>
+        <ul class="small">
+          <li data-i18n="ds.not_2">No government logo, ward number, phone number or statistic is asserted as official.</li>
+          <li data-i18n="ds.not_7">Google Maps and business listings are never presented as government data.</li>
+          <li data-i18n="ds.not_1">Complaints are not delivered to any government department. Routing suggests an authority only.</li>
+          <li data-i18n="ds.not_4">Seeded records are labelled Demo Record and are never presented as real complaints.</li>
+          <li data-i18n="ds.not_5">Locality coordinates are approximate centroids editable in the admin panel â€” not official survey data.</li>
+          <li data-i18n="ds.not_6">Ward data must be entered from the current official GCC source via the admin panel.</li>
+        </ul>
+        <p class="small muted" data-i18n="ds.disclaimer">Namma Kural is not affiliated with or endorsed by the Government of Tamil Nadu or the Greater Chennai Corporation.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/auth.js?v=20261215b"></script>
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+</body>
+</html>

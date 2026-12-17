@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Sources — NammaSolution</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container" style="max-width:860px">
+      <h1 data-i18n="footer.sources">Data Sources</h1>
+      <p class="muted">
+        NammaSolution prioritises official government sources and open geographic data. Nothing here is
+        presented as official unless it comes from an official source. Items that cannot be verified are
+        labelled <span class="tag-proto">Prototype Data</span> or are configurable in the admin panel.
+      </p>
+
+      <ul class="src-list">
+        <li>
+          <strong>Greater Chennai Corporation (GCC)</strong>
+          <div class="src-meta">
+            <span>Type: Official — Municipal corporation</span>
+            <span>Last checked: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span>Use: Zone XV (Sholinganallur) zone/ward information.</span></div>
+          <a href="https://www.chennaicorporation.gov.in/" target="_blank" rel="noopener noreferrer">https://www.chennaicorporation.gov.in/</a>
+        </li>
+        <li>
+          <strong>Chennai District Administration</strong>
+          <div class="src-meta">
+            <span>Type: Official — District government</span>
+            <span>Last checked: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span>Use: Sholinganallur taluk administrative information.</span></div>
+          <a href="https://chennai.nic.in/" target="_blank" rel="noopener noreferrer">https://chennai.nic.in/</a>
+        </li>
+        <li>
+          <strong>OpenStreetMap</strong>
+          <div class="src-meta">
+            <span>Type: Open data — geographic</span>
+            <span>Last checked: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span>Use: interactive map tiles and reverse geocoding (Nominatim).</span></div>
+          <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">https://www.openstreetmap.org/</a>
+        </li>
+        <li>
+          <strong>OpenStreetMap Nominatim</strong>
+          <div class="src-meta">
+            <span>Type: Open data — geocoding service</span>
+            <span>Last checked: 2026-09-24</span>
+          </div>
+          <div class="src-meta"><span>Use: reverse geocoding coordinates to readable addresses.</span></div>
+          <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">https://nominatim.openstreetmap.org/</a>
+        </li>
+      </ul>
+
+      <div class="card" style="margin-top:20px">
+        <h3>What is NOT claimed</h3>
+        <ul class="small">
+          <li>No fake government departments, ward numbers, offices, phone numbers or statistics are invented.</li>
+          <li>Google Maps / business listings are never presented as government data.</li>
+          <li>Complaint routing is <strong>Demo Routing</strong> to a <strong>Suggested Authority</strong>; nothing is delivered to a real department.</li>
+          <li>Dashboard figures are computed from records stored in this prototype; seeded records are labelled <span class="tag-demo">Demo Record</span>.</li>
+          <li>Locality coordinates are approximate centroids, editable in the admin panel — not official survey data.</li>
+          <li>Ward data must be entered from the current official GCC source via the admin panel.</li>
+        </ul>
+        <p class="small muted">NammaSolution is not affiliated with or endorsed by the Government of Tamil Nadu or the Greater Chennai Corporation.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

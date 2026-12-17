@@ -1,0 +1,46 @@
+.water-page { min-width: 0; }
+.water-heading, .water-section-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.water-heading p, .water-section-head p { margin: 0; }
+.water-stats { margin-bottom: 20px; }
+.water-value { font-size: clamp(1.3rem, 3vw, 2rem) !important; overflow-wrap: anywhere; }
+.water-lower { margin-top: 20px; }
+.water-section-head h2, .water-page .card h2 { font-size: 1.2rem; }
+.water-prediction-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.water-prediction-fields > div { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; min-width: 0; }
+.water-prediction-fields strong { color: var(--blue-900); overflow-wrap: anywhere; }
+.water-factors { border-top: 1px solid var(--border); padding-top: 12px; }
+.water-factors ul { margin: 6px 0 0; padding-left: 22px; color: var(--text-soft); }
+.water-alert-list { display: grid; gap: 10px; margin: 12px 0; }
+.water-alert { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; }
+.water-alert.green { background: var(--green-100); }
+.water-alert.orange { background: var(--orange-100); }
+.water-alert.red { background: var(--red-100); }
+.water-filter { margin: 0; min-width: 180px; }
+.water-map { width: 100%; height: 360px; border: 1px solid var(--border); border-radius: var(--radius-sm); z-index: 0; }
+.water-empty-state { display: grid; place-items: center; min-height: 130px; padding: 18px; text-align: center; color: var(--muted); background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); }
+.water-chart-wrap { width: 100%; min-width: 0; overflow: hidden; }
+.water-chart { display: block; width: 100%; height: 220px; overflow: visible; }
+.water-chart text { fill: var(--muted); font: 12px var(--font); }
+.water-subhead { font-size: 1rem !important; margin-top: 20px !important; }
+.water-recommendations { padding-left: 22px; color: var(--text-soft); }
+.water-recommendations li + li { margin-top: 8px; }
+.water-voice { margin-top: 8px; }
+.water-location-inputs { margin-top: 12px; }
+.water-page input[type=file] { max-width: 100%; font: inherit; }
+.water-page :focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+.water-source-note { margin: -8px 0 18px !important; }
+.water-reservoir-card { margin-bottom: 20px; }
+.water-reservoir-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.water-reservoir-grid > div { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; min-width: 0; }
+.water-reservoir-grid strong { display: block; color: var(--blue-900); overflow-wrap: anywhere; }
+.water-alert-state { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 720px) {
+  .water-heading { align-items: flex-start; }
+  .water-heading .btn { width: 100%; }
+  .water-prediction-fields { grid-template-columns: 1fr; }
+  .water-map { height: 300px; }
+  .water-reservoir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .water-reservoir-grid { grid-template-columns: 1fr; }
+}

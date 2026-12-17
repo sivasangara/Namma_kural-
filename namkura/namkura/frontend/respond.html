@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urgent Community Report â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- Any signed-in account can raise one; the backend re-checks the session. -->
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAccount();</script>
+</head>
+<body data-page-title="page.respond">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 data-i18n="resp.title">Urgent community report</h1>
+      <p class="muted" data-i18n="resp.intro">
+        For a fight, a crowd that is not supposed to be there, or barricades put up
+        without permission. This reaches on-duty volunteers and the authority queue â€”
+        it is not an emergency service.
+      </p>
+
+      <!-- The emergency notice never disappears and never moves: this page is
+           for public-order problems, so the number to call must stay visible. -->
+      <div class="alert alert-warn" role="alert">
+        <strong data-i18n="resp.emergency_strong">If someone is in danger, call 112 or 100 now.</strong>
+        <span data-i18n="resp.emergency_text">
+          This prototype does not contact the police or an ambulance. Calling is the only
+          way to reach them.
+        </span>
+      </div>
+
+      <div id="respNotice"></div>
+
+      <div class="grid grid-2" style="align-items:start">
+        <div class="card">
+          <h2 data-i18n="resp.form_title">Raise a report</h2>
+          <p class="small muted" data-i18n="resp.target_note">
+            The 5-minute figure is a response target, not a promise. Every status below
+            appears only after a real volunteer or official recorded that action.
+          </p>
+
+          <div class="field">
+            <label for="kind" data-i18n="resp.kind_label">What is happening?</label>
+            <select id="kind">
+              <option value="fight" data-i18n="rapid.kind.fight">A fight or quarrel</option>
+              <option value="crowd" data-i18n="rapid.kind.crowd">An unauthorised crowd or gathering</option>
+              <option value="unauthorised_barricade" data-i18n="rapid.kind.unauthorised_barricade">Barricades or barriers put up without permission</option>
+              <option value="obstruction" data-i18n="rapid.kind.obstruction">Something blocking the road or a public path</option>
+              <option value="other" data-i18n="rapid.kind.other">Something else that needs attention</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="desc" data-i18n="resp.desc_label">What do you see?</label>
+            <textarea id="desc" rows="3" maxlength="1000"
+                      data-i18n-ph="resp.desc_ph"
+                      placeholder="Example: about ten people arguing and pushing near the bus stop, traffic is blocked."></textarea>
+            <p class="small muted" data-i18n="resp.desc_hint">
+              Say what is happening and how many people are involved. Do not enter anyone's
+              name, and do not go closer to film it.
+            </p>
+          </div>
+          <div class="field">
+            <label for="beforePhoto" data-i18n="resp.before_photo_label">Before incident photo (optional)</label>
+            <input id="beforePhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+            <p class="small muted" data-i18n="resp.before_photo_hint">
+              Upload a photo only if you already have one and can do so safely. If not, an assigned volunteer can add a before photo on scene.
+            </p>
+          </div>
+
+          <h3>ðŸ“ <span data-i18n="form.location">Location</span></h3>
+          <div id="gpsStatus" class="alert alert-info" data-i18n="gps.requesting">Requesting location permissionâ€¦</div>
+
+          <div class="loc-readout">
+            <div class="box"><div class="k" data-i18n="lat">Latitude</div><div class="v" id="latOut">â€”</div></div>
+            <div class="box"><div class="k" data-i18n="lon">Longitude</div><div class="v" id="lonOut">â€”</div></div>
+            <div class="box"><div class="k" data-i18n="acc">Accuracy</div><div class="v" id="accOut">â€”</div></div>
+          </div>
+
+          <div class="kv" style="margin-top:12px">
+            <div class="k" data-i18n="report.label.address">Address</div><div class="v" id="addrOut">â€”</div>
+            <div class="k" data-i18n="report.label.locality">Locality</div><div class="v" id="localityOut">â€”</div>
+            <div class="k" data-i18n="report.label.zone">GCC Zone</div><div class="v" id="zoneOut">â€”</div>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label for="localitySelect" data-i18n="loc.selectLabel">Local Area (if not detected or wrong)</label>
+            <select id="localitySelect">
+              <option value="" data-i18n="loc.autoOption">Auto-detect from map / GPS</option>
+            </select>
+            <p class="small muted" style="margin:6px 0 0" data-i18n="resp.pilot_hint">
+              Reports are accepted only inside the Sholinganallur pilot area.
+            </p>
+          </div>
+
+          <div id="respMap" class="map-box" style="margin-top:14px"></div>
+          <p class="small muted" style="margin:6px 0 0" data-i18n="gps.maptip">
+            Tap the map to place the pin, or drag it to adjust the exact spot
+          </p>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn btn-outline" id="redetect" type="button" data-i18n="btn.detect">ðŸ“ Detect Location</button>
+            <button class="btn btn-ghost" id="manualToggle" type="button" data-i18n="btn.manual">Select Location Manually</button>
+          </div>
+
+          <div id="manualWrap" class="hidden" style="margin-top:12px">
+            <div id="manualForm" class="card card-flat hidden" style="background:var(--blue-050)">
+              <div class="form-row">
+                <div class="field"><label for="manualLat" data-i18n="lat">Latitude</label>
+                  <input type="number" step="0.00001" id="manualLat" placeholder="12.91600" /></div>
+                <div class="field"><label for="manualLon" data-i18n="lon">Longitude</label>
+                  <input type="number" step="0.00001" id="manualLon" placeholder="80.22100" /></div>
+              </div>
+              <button class="btn btn-outline btn-sm" id="manualApply" type="button" data-i18n="report.manual_apply">Use these coordinates</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="btn btn-primary btn-lg" id="sendBtn" type="button">ðŸš¨ <span data-i18n="resp.send">Send report now</span></button>
+          </div>
+          <p class="small muted" style="margin-top:10px" data-i18n="resp.consent_note">
+            You will be asked to confirm before it is sent. Your name is not shown to other
+            citizens; authorities can see your contact details to follow up.
+          </p>
+        </div>
+
+        <div>
+          <div class="card" id="liveCard">
+            <h2 data-i18n="resp.live_title">Live status</h2>
+            <div class="state-box">
+              <div class="state-title" data-i18n="resp.live_none_title">Nothing selected</div>
+              <p data-i18n="resp.live_none_text">Send a report, or open one of your recent reports below, to see its live status.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card-head">
+              <h2 data-i18n="resp.mine_title">My urgent reports</h2>
+              <button class="btn btn-ghost btn-sm" id="reloadMine" type="button" data-i18n="common.refresh">Refresh</button>
+            </div>
+            <p class="small muted" data-i18n="resp.mine_hint">
+              Only the reports raised by your own account. Each row shows the status that a
+              real person recorded.
+            </p>
+            <div id="mineList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/gps.js?v=20261028i"></script>
+  <script src="js/map.js?v=20261028i"></script>
+  <script src="js/respond.js?v=20261127b"></script>
+</body>
+</html>

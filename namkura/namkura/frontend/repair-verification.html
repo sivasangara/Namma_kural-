@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repair Verification â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- Signed-in only: the evidence a department photographs belongs to that
+       department and to the citizen who reported the problem. -->
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAccount();</script>
+</head>
+<body data-page-title="page.repair">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 data-i18n="rep.title">Repair verification</h1>
+      <p class="muted" data-i18n="rep.intro">
+        A complaint is marked resolved only when a photograph of the repaired
+        site and a description of the work are on record. Compare the before and
+        after images, then say whether the work looks complete.
+      </p>
+
+      <div class="alert alert-info" role="note">
+        <span data-i18n="rep.honesty">
+          Any automatic concern below is a suggestion to look again. It is not
+          proof that a repair is or is not genuine, and only a person can decide
+          to reopen a complaint.
+        </span>
+      </div>
+
+      <div class="card" id="repLookup">
+        <div class="form-row">
+          <div class="field" style="flex:1">
+            <label for="repCode" data-i18n="rep.lookup_label">Complaint reference number</label>
+            <input id="repCode" type="text" maxlength="32"
+                   data-i18n-ph="rep.lookup_ph" placeholder="NS-2026-0001"
+                   autocomplete="off" />
+          </div>
+          <div class="field" style="flex:0 0 auto">
+            <label for="repMine" data-i18n="rep.mine_label">Or pick one of yours</label>
+            <select id="repMine"></select>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="repOpen" type="button" data-i18n="rep.open">Open verification</button>
+      </div>
+
+      <div id="repNotice"></div>
+
+      <div id="repBody" class="hidden">
+        <div class="grid grid-2" style="align-items:start">
+          <div class="card">
+            <h2 data-i18n="rep.summary">Complaint</h2>
+            <div class="kv" id="repSummary"></div>
+            <p class="small muted" style="margin-top:10px" data-i18n="rep.assignment_note">
+              The department and officer shown are this prototype's internal
+              assignment. Nothing here confirms that a government department has
+              received the complaint.
+            </p>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="rep.compare_title">Before and after</h2>
+                <div class="btn-group" role="group" data-i18n-aria="rep.compare_title">
+                  <button class="btn btn-ghost btn-sm active" id="viewSide" type="button" aria-pressed="true" data-i18n="rep.view_side">Side by side</button>
+                  <button class="btn btn-ghost btn-sm" id="viewSlide" type="button" aria-pressed="false" data-i18n="rep.view_slide">Slider</button>
+                </div>
+              </div>
+              <div id="repCompare" class="cmp"></div>
+              <p class="small muted" id="repSuggestion"></p>
+            </div>
+
+            <section id="repOcr" class="card hidden" aria-live="polite"></section>
+
+            <div class="card" id="repEvidenceCard">
+              <h2 data-i18n="rep.evidence_history">Recorded repairs</h2>
+              <div id="repEvidence"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Officer: record proof and resolve -->
+        <div class="card hidden" id="repUploadCard">
+          <h2 data-i18n="rep.upload_title">Record repair evidence</h2>
+          <p class="small muted" data-i18n="rep.upload_hint">
+            Provide before and after photographs, describe the work, and record
+            when it was completed. The time is stamped by the server when you submit.
+          </p>
+          <div class="field hidden" id="evBeforeField">
+            <label for="evBeforeFile" data-i18n="rep.before_file_label">Before-work photograph</label>
+            <input id="evBeforeFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+            <p class="small muted" data-i18n="rep.before_file_hint">Required only when the original report has no photo.</p>
+          </div>
+          <div class="field">
+            <label for="evFile" data-i18n="rep.file_label">After-repair photograph</label>
+            <input id="evFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+            <p class="small muted" data-i18n="rep.file_hint">JPG, PNG, WebP or GIF, up to 8 MB.</p>
+          </div>
+          <div class="field">
+            <label for="evDesc" data-i18n="rep.desc_label">What was done</label>
+            <textarea id="evDesc" rows="3" maxlength="1000"
+                      data-i18n-ph="rep.desc_ph"
+                      placeholder="Example: 1.2 m of pothole cut, cleaned and filled with cold mix; surface compacted."></textarea>
+          </div>
+          <div class="field">
+            <label for="evNote" data-i18n="rep.note_label">Completion notes (optional)</label>
+            <textarea id="evNote" rows="2" maxlength="1000"
+                      data-i18n-ph="rep.note_ph"
+                      placeholder="Anything the citizen or reviewer should know."></textarea>
+          </div>
+          <div class="field">
+            <label for="evWhen" data-i18n="rep.when_label">Work completed at (local time, optional)</label>
+            <input id="evWhen" type="datetime-local" />
+            <p class="small muted" data-i18n="rep.when_hint">
+              Leave empty to record the time you submit. A time earlier than the
+              complaint is refused.
+            </p>
+          </div>
+          <button class="btn btn-primary" id="evSubmit" type="button">âœ… <span data-i18n="rep.submit">Record evidence and mark resolved</span></button>
+          <p class="small muted" style="margin-top:8px" data-i18n="rep.consent">
+            This tells the citizen that proof has been recorded and asks them to
+            confirm the work. It does not announce the complaint to any
+            government department.
+          </p>
+        </div>
+
+        <!-- Citizen: confirm or dispute -->
+        <div class="card hidden" id="repFeedbackCard">
+          <h2 data-i18n="rep.fb_title">Does the work look complete?</h2>
+          <p class="small muted" data-i18n="rep.fb_hint">
+            Only you, the person who reported this, can answer here. Your answer
+            is stored with your name and the time you sent it.
+          </p>
+          <div class="field">
+            <label for="fbNote" data-i18n="rep.fb_note_label">Anything to add? (required if it is not done)</label>
+            <textarea id="fbNote" rows="2" maxlength="1000"
+                      data-i18n-ph="rep.fb_note_ph"
+                      placeholder="Example: the patch is there but the water still collects beside it."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="fbComplete" type="button">ðŸ‘ <span data-i18n="rep.fb_complete">Yes, it looks complete</span></button>
+            <button class="btn btn-outline" id="fbRemains" type="button">âš ï¸ <span data-i18n="rep.fb_remains">No, the problem is still there</span></button>
+          </div>
+          <p class="small muted" style="margin-top:8px" data-i18n="rep.fb_reopen_note">
+            Saying it is not done sends the case to an officer or administrator
+            for review. A person decides whether to reopen it.
+          </p>
+        </div>
+
+        <!-- Staff: review queue for this complaint -->
+        <div class="card hidden" id="repReviewCard">
+          <h2 data-i18n="rep.review_title">Disputed resolutions</h2>
+          <div class="field hidden" id="repReviewNoteField">
+            <label for="repReviewNote" data-i18n="rep.review.ask_note">
+              Write the reason for this decision (at least 3 characters).
+            </label>
+            <textarea id="repReviewNote" rows="2" maxlength="1000"
+                      data-i18n-ph="rep.review.note_ph"
+                      placeholder="What you checked and why you decided this way."></textarea>
+          </div>
+          <div id="repReview"></div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2 data-i18n="rep.fb_history">Citizen responses</h2>
+            <div id="repFeedback"></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="rep.notify_title">Notifications</h2>
+            <p class="small muted" data-i18n="rep.notify_hint">
+              Delivery is recorded exactly as it happened. "Not configured" means
+              this installation has no mail or message service connected â€” no
+              message was sent.
+            </p>
+            <div id="repNotifications"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js?v=20261215c"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/repair.js?v=20261215c"></script>
+</body>
+</html>

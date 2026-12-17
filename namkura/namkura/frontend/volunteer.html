@@ -1,0 +1,173 @@
+﻿l<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Console â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- A work surface for approved volunteers. Any signed-in account can open it
+       (citizens come here to apply); the server decides what each role may do. -->
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAccount();</script>
+</head>
+<body data-page-title="page.volunteer">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 data-i18n="vol.title">Volunteer console</h1>
+      <p class="muted" data-i18n="vol.intro">
+        Volunteers go to public-order problems, make the area safe, and record what
+        happened. The role is given by an administrator â€” applying here does not
+        change your account by itself.
+      </p>
+
+      <div class="alert alert-warn" role="alert">
+        <strong data-i18n="vol.emergency_strong">Never put yourself in danger.</strong>
+        <span data-i18n="vol.emergency_text">
+          For violence, a medical case or a fire, call 112 or 100 first. Volunteers must
+          not break up a fight themselves.
+        </span>
+      </div>
+
+      <div id="volNotice"></div>
+
+      <!-- ---------- citizen: apply to serve ---------- -->
+      <div id="applySection" class="card hidden">
+        <h2 data-i18n="vol.apply_title">Apply to become a volunteer</h2>
+        <p class="small muted" data-i18n="vol.apply_note">
+          An administrator reviews applications and checks identity documents. Until that
+          is done your account stays a citizen account and you cannot see incidents.
+        </p>
+        <div class="form-row">
+          <div class="field"><label for="apName" data-i18n="vol.your_name">Your name</label>
+            <input type="text" id="apName" maxlength="160" data-i18n-ph="vol.your_name_ph" placeholder="Full name" /></div>
+          <div class="field"><label for="apArea" data-i18n="vol.service_area">Area you can serve</label>
+            <input type="text" id="apArea" maxlength="120" data-i18n-ph="vol.service_area_ph" placeholder="Neighbourhood or locality" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="apMobile" data-i18n="vol.mobile">Mobile</label>
+            <input type="tel" id="apMobile" maxlength="20" data-i18n-ph="vol.mobile_ph" placeholder="10-digit mobile number" /></div>
+          <div class="field"><label for="apEmail" data-i18n="vol.email">Email</label>
+            <input type="email" id="apEmail" maxlength="160" data-i18n-ph="vol.email_ph" placeholder="you@example.com" /></div>
+        </div>
+        <div class="field">
+          <label for="apReason" data-i18n="vol.reason">Why do you want to help?</label>
+          <textarea id="apReason" rows="3" maxlength="800"
+                    data-i18n-ph="vol.reason_ph"
+                    placeholder="Example: I stay near Thuvanur Road, free on weekday evenings, first-aid trained."></textarea>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="applyBtn" type="button" data-i18n="vol.apply_btn">Submit application</button>
+          <button class="btn btn-ghost hidden" id="withdrawInfo" type="button" data-i18n="vol.refresh_app">Check status again</button>
+        </div>
+        <div id="applyState" style="margin-top:12px"></div>
+      </div>
+
+      <!-- ---------- staff: this is not your queue ---------- -->
+      <div id="staffNote" class="card hidden">
+        <h2 data-i18n="vol.staff_title">You are signed in as authority staff</h2>
+        <p class="small muted" data-i18n="vol.staff_text">
+          Staff do not register for duty here. The urgent report queue, including anything
+          that passed its response target, is on the authority dashboard.
+        </p>
+        <a class="btn btn-primary" href="dashboard.html" data-i18n="nav.dashboard">Authority Dashboard</a>
+      </div>
+
+      <!-- ---------- volunteer console ---------- -->
+      <div id="consoleSection" class="hidden">
+        <div class="grid grid-2" style="align-items:start">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="vol.duty_title">Duty</h2>
+              <span id="dutyBadge"></span>
+            </div>
+            <p class="small muted" data-i18n="vol.duty_note">
+              Only while you are on duty can you accept an incident. Your position is sent
+              only if you choose to share it, and it is used just to sort nearby reports.
+            </p>
+            <div id="verifLine" class="small"></div>
+
+            <div class="field checkbox-row">
+              <input type="checkbox" id="onDuty" />
+              <label for="onDuty" data-i18n="vol.on_duty">I am on duty and able to respond</label>
+            </div>
+
+            <div class="field checkbox-row">
+              <input type="checkbox" id="shareLoc" />
+              <label for="shareLoc" data-i18n="vol.share_location">Share my current location with the system</label>
+            </div>
+            <p class="small muted" data-i18n="vol.share_location_note">
+              Optional. Without it you still see every open incident, just not sorted by
+              distance.
+            </p>
+            <div id="locState" class="small muted"></div>
+
+            <div class="field">
+              <label for="radius" data-i18n="vol.radius">Matching radius</label>
+              <select id="radius">
+                <option value="1">1 km</option>
+                <option value="2">2 km</option>
+                <option value="3">3 km</option>
+                <option value="5">5 km</option>
+                <option value="8">8 km</option>
+              </select>
+              <p class="small muted" data-i18n="vol.radius_note">
+                Straight-line distance from your shared point. It is not a route and not a
+                travel time.
+              </p>
+            </div>
+
+            <button class="btn btn-primary" id="saveDuty" type="button" data-i18n="vol.save_duty">Save duty state</button>
+            <div id="dutyState" style="margin-top:10px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="vol.tasks_title">My accepted incidents</h2>
+              <button class="btn btn-ghost btn-sm" id="reloadTasks" type="button" data-i18n="common.refresh">Refresh</button>
+            </div>
+            <p class="small muted" data-i18n="vol.tasks_note">
+              Marking arrival and clearing must describe what you actually did. A blank or
+              automatic entry is not accepted.
+            </p>
+            <div id="taskList"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 data-i18n="vol.open_title">Open incidents</h2>
+            <button class="btn btn-ghost btn-sm" id="reloadIncidents" type="button" data-i18n="common.refresh">Refresh</button>
+          </div>
+          <div class="filters" style="margin-bottom:12px">
+            <div class="field"><label for="nearRadius" data-i18n="vol.near_only">Show only</label>
+              <select id="nearRadius">
+                <option value="all" data-i18n="vol.all_open">Every open incident</option>
+                <option value="near" data-i18n="vol.nearby">Within my radius (needs shared location)</option>
+              </select></div>
+          </div>
+          <p class="small muted" data-i18n="vol.open_note">
+            Anyone who is on duty can take an incident that nobody has accepted yet. The
+            first recorded acceptance wins.
+          </p>
+          <div id="incidentList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/gps.js?v=20261028i"></script>
+  <script src="js/volunteer.js?v=20261127b"></script>
+</body>
+</html>

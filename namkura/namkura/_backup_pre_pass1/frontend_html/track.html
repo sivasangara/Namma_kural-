@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Complaint — NammaSolution</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <!-- Leaflet is vendored locally (frontend/vendor/) so the map works offline. -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container" style="max-width:760px">
+      <h1 data-i18n="track.title">Track Your Complaint</h1>
+      <form id="trackForm" class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <div class="field" style="flex:1;min-width:220px;margin:0">
+          <label for="codeInput" data-i18n="success.id">Complaint ID</label>
+          <input type="text" id="codeInput" data-i18n-ph="track.placeholder" placeholder="Enter Complaint ID (e.g. NS-2026-0001)" />
+        </div>
+        <button class="btn btn-primary" type="submit" data-i18n="track.btn">Track</button>
+      </form>
+
+      <div id="loading" class="hidden" style="margin-top:16px"><span class="spinner dark"></span> <span data-i18n="common.loading">Loading…</span></div>
+      <div id="errBox" class="hidden" style="margin-top:16px"></div>
+      <div id="result" class="hidden" style="margin-top:16px"><div id="resultCard" class="card"></div></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>

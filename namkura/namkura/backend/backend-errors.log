@@ -1,0 +1,9 @@
+INFO:     Started server process [19084]
+INFO:     Waiting for application startup.
+INFO nammaseolution.scheduler: Background scheduler started (every 60s, owner=LAPTOP-AHTTKS27:90fff120).
+INFO nammaseolution: Namma Kural backend ready (db=sqlite, ai=prototype).
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://[::1]:8000 (Press CTRL+C to quit)
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (1021 bytes)
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (1172 bytes)
+INFO nammaseolution.llm: Assistant model call to https://generativelanguage.googleapis.com/v1beta/openai/chat/completions returned HTTP 200 (1310 bytes)

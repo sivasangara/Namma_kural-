@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namma Kural &mdash; See a Problem. Report It. Track the Solution.</title>
+  <meta name="description" content="AI-powered public problem reporting and resolution prototype for Sholinganallur, Chennai." />
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+</head>
+<body data-page-title="page.index">
+  <div id="site-header"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag-proto" data-i18n="home.badge"> Â· Sholinganallur Pilot</span>
+        <h1 data-i18n="hero.title">Namma Kural</h1>
+        <div class="tagline" data-i18n="hero.tag">See a Problem. Report It. Track the Solution.</div>
+        <p class="support" data-i18n="hero.support">An AI-powered public problem reporting and resolution platform for smarter local services.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="report.html" data-i18n="hero.report">Report a Problem</a>
+          <a class="btn btn-outline btn-lg" href="track.html" data-i18n="hero.track">Track Complaint</a>
+          <a class="btn btn-outline btn-lg" href="map.html" data-i18n="hero.map">View Problem Map</a>
+          <a class="btn btn-ghost btn-lg" href="dashboard.html" data-i18n="hero.dashboard">Authority Dashboard</a>
+        </div>
+        <p class="small muted" style="margin-top:14px" data-i18n="hero.pilot">Pilot area: Sholinganallur, Chennai, Tamil Nadu</p>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin-bottom:10px" data-i18n="home.do_title">What you can do</h3>
+        <div class="pill-row">
+          <span class="pill" data-i18n="cap.ai">AI Detection</span>
+          <span class="pill" data-i18n="cap.gps">GPS Location</span>
+          <span class="pill" data-i18n="cap.map">Live Map</span>
+          <span class="pill" data-i18n="cap.priority">Smart Priority</span>
+          <span class="pill" data-i18n="cap.tracking">Complaint Tracking</span>
+          <span class="pill" data-i18n="cap.lang">Tamil + English</span>
+        </div>
+        <div class="alert alert-info small" style="margin-top:16px">
+          <span data-i18n="home.demo_alert_a">This is a working prototype. Routing is</span>
+          <strong data-i18n="home.demo_alert_b">Demo Routing</strong>
+          <span data-i18n="home.demo_alert_c">and authorities shown are</span>
+          <strong data-i18n="home.demo_alert_d">Suggested Authorities</strong>
+          <span data-i18n="home.demo_alert_e">&mdash; complaints are not delivered to any government department.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="center" data-i18n="how.title">How It Works</h2>
+      <div class="grid grid-3" style="margin-top:20px">
+        <div class="card feature"><div class="ico">&#128247;</div><div><h3 data-i18n="how.1.t">Capture</h3><p data-i18n="how.1.d">Photograph the public problem.</p></div></div>
+        <div class="card feature"><div class="ico">&#128205;</div><div><h3 data-i18n="how.2.t">Locate</h3><p data-i18n="how.2.d">GPS pinpoints the exact location.</p></div></div>
+        <div class="card feature"><div class="ico">&#129302;</div><div><h3 data-i18n="how.3.t">Analyze</h3><p data-i18n="how.3.d">AI detects the issue and severity.</p></div></div>
+        <div class="card feature"><div class="ico">&#127963;&#65039;</div><div><h3 data-i18n="how.4.t">Assign</h3><p data-i18n="how.4.d">Routed to a suggested authority.</p></div></div>
+        <div class="card feature"><div class="ico">&#128270;</div><div><h3 data-i18n="how.5.t">Track</h3><p data-i18n="how.5.d">Follow the complaint timeline.</p></div></div>
+        <div class="card feature"><div class="ico">&#9989;</div><div><h3 data-i18n="how.6.t">Resolve</h3><p data-i18n="how.6.d">Authority closes the issue.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <h2 class="center" data-i18n="feat.title">Features</h2>
+      <div class="grid grid-3" style="margin-top:20px">
+        <div class="card"><h3 data-i18n="home.feat.1.t">&#129302; AI Image Detection</h3><p class="small" data-i18n="home.feat.1.d">Upload a photo and get a detected issue, category, confidence and severity. Prototype AI by default; a real YOLO/OpenCV model can be connected.</p></div>
+        <div class="card"><h3 data-i18n="home.feat.2.t">&#128205; GPS Reporting</h3><p class="small" data-i18n="home.feat.2.d">Browser Geolocation captures latitude, longitude and accuracy &mdash; no manual typing. Manual selection available as a fallback.</p></div>
+        <div class="card"><h3 data-i18n="home.feat.3.t">&#128506;&#65039; Live Map</h3><p class="small" data-i18n="home.feat.3.d">Real Leaflet + OpenStreetMap markers for every complaint, colour-coded by severity, with filters.</p></div>
+        <div class="card"><h3 data-i18n="home.feat.4.t">&#9889; Smart Priority</h3><p class="small" data-i18n="home.feat.4.d">High / Medium / Low severity with a transparent "Why this priority?" explanation.</p></div>
+        <div class="card"><h3 data-i18n="home.feat.5.t">&#128270; Complaint Tracking</h3><p class="small" data-i18n="home.feat.5.d">Citizens track a complaint by ID through a full status timeline.</p></div>
+        <div class="card"><h3 data-i18n="home.feat.6.t">&#128202; Authority Analytics</h3><p class="small" data-i18n="home.feat.6.d">Charts by category, severity, status, locality and time, plus problem hotspots and recurring-problem detection.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT + CATEGORIES -->
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="card">
+        <h3 data-i18n="home.pilot">Pilot Area</h3>
+        <div class="kv">
+          <div class="k" data-i18n="home.pilot.district">District</div><div class="v" data-i18n="home.pilot.district_v">Chennai</div>
+          <div class="k" data-i18n="home.pilot.taluk">Taluk (revenue)</div><div class="v" data-i18n="home.pilot.taluk_v">Sholinganallur</div>
+          <div class="k" data-i18n="home.pilot.zone">Corporation Zone</div><div class="v" data-i18n="home.pilot.zone_v">Zone XV &mdash; Sholinganallur</div>
+        </div>
+        <p class="small muted" style="margin-top:12px" data-i18n="home.pilot.note">
+          Revenue/taluk information and GCC zone/ward information are kept as separate fields.
+          Current official ward data is entered via the admin screen rather than hardcoded.
+        </p>
+        <a class="btn btn-outline btn-sm" href="map.html" data-i18n="home.open_map">Open Live Map</a>
+      </div>
+      <div class="card">
+        <h3 data-i18n="home.categories">Problem Categories</h3>
+        <div class="pill-row">
+          <span class="pill" data-i18n="cat.Road">Roads</span><span class="pill" data-i18n="cat.Garbage">Garbage</span>
+          <span class="pill" data-i18n="cat.Drainage">Drainage</span><span class="pill" data-i18n="cat.Water">Water</span>
+          <span class="pill" data-i18n="cat.Street Light">Street Lights</span><span class="pill" data-i18n="cat.Public Safety">Public Safety</span>
+          <span class="pill" data-i18n="cat.Other">Other</span>
+        </div>
+        <h3 style="margin-top:20px" data-i18n="home.sources_heading">Data Sources</h3>
+        <p class="small muted" data-i18n="home.sources_line">Government + Open Data + Prototype Data.</p>
+        <a class="btn btn-outline btn-sm" href="data-sources.html" data-i18n="nav.sources">Data Sources</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/auth.js?v=20261215b"></script>
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+</body>
+</html>

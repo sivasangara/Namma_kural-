@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My account â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- Personal area: any signed-in account, also enforced by the API. -->
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAccount();</script>
+</head>
+<body data-page-title="page.account">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 style="margin-top:0" data-i18n="account.title">My account</h1>
+
+      <div class="grid grid-2" style="align-items:start">
+        <!-- Identity as the server reports it -->
+        <div class="card">
+          <h3 data-i18n="account.details">Account details</h3>
+          <div id="accountState" class="muted small" data-i18n="state.loading">Loadingâ€¦</div>
+          <div id="accountDetails" class="kv hidden"></div>
+
+          <div class="field" style="margin-top:16px">
+            <label for="language" data-i18n="account.language">Interface language</label>
+            <select id="language">
+              <option value="en">English</option>
+              <option value="ta">à®¤à®®à®¿à®´à¯</option>
+            </select>
+            <div class="hint" data-i18n="account.language_saved">
+              Your language preference is saved to the account.
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="saveLang" type="button"
+                  data-i18n="common.save">Save</button>
+          <span id="langMsg" class="small muted" style="margin-left:8px"></span>
+
+          <p style="margin-top:20px">
+            <button class="btn btn-ghost btn-sm" id="signout" type="button"
+                    data-i18n="account.signout">Sign out</button>
+          </p>
+        </div>
+
+        <!-- Password change -->
+        <div class="card">
+          <h3 data-i18n="account.change_password">Change password</h3>
+          <div id="pwAlert" class="alert hidden" role="status"></div>
+          <form id="pwForm" novalidate>
+            <div class="field">
+              <label for="currentPw" data-i18n="account.current_password">Current password</label>
+              <input type="password" id="currentPw" autocomplete="current-password" />
+            </div>
+            <div class="field">
+              <label for="newPw" data-i18n="account.new_password">New password</label>
+              <div class="password-wrap">
+                <input type="password" id="newPw" autocomplete="new-password" />
+                <button type="button" class="pw-toggle btn btn-ghost btn-sm" data-target="newPw"
+                        data-i18n="register.show">Show password</button>
+              </div>
+              <div class="hint" data-i18n="register.policy">At least 10 characters, with letters and numbers.</div>
+            </div>
+            <div class="field">
+              <label for="confirmPw" data-i18n="account.confirm_password">Confirm new password</label>
+              <input type="password" id="confirmPw" autocomplete="new-password" />
+            </div>
+            <p class="hint" data-i18n="account.password_hint">
+              Changing your password signs out every signed-in device.
+            </p>
+            <button class="btn btn-primary btn-sm" id="pwBtn" type="submit"
+                    data-i18n="account.save_password">Update password</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Notification consent (feature 4). The switches only ever control
+           messages about this account's own complaints; the server reads the
+           address from the account, never from this page. -->
+      <div class="card" style="margin-top:20px">
+        <h3 data-i18n="account.notify_title">Notifications</h3>
+        <p class="small muted" data-i18n="account.notify_hint">
+          Choose whether this account is messaged when something happens to one
+          of its own complaints. The receipt of a complaint you just filed is
+          always recorded, because it is the proof of what you submitted.
+        </p>
+        <div id="notifyProviders" class="alert alert-info" role="status"></div>
+
+        <label class="check" style="margin-top:12px">
+          <input type="checkbox" id="notifyEmail" />
+          <span data-i18n="account.notify_email">Send me complaint updates by e-mail</span>
+        </label>
+        <div class="hint"><span data-i18n="account.notify_to">To</span>: <span id="notifyEmailAddr" class="small muted"></span></div>
+
+        <label class="check" style="margin-top:12px">
+          <input type="checkbox" id="notifySms" />
+          <span data-i18n="account.notify_sms">Text me about my complaints (SMS)</span>
+        </label>
+        <div class="hint">
+          <span data-i18n="account.notify_to">To</span>: <span id="notifySmsAddr" class="small muted"></span>
+          <span id="notifySmsStamp" class="small muted"></span>
+        </div>
+        <p class="hint warn-text" data-i18n="account.notify_consent">
+          Opting in to SMS is a separate, recorded choice. It is never switched
+          on for you, and switching it off stops messages immediately.
+        </p>
+
+        <div class="row-actions" style="margin-top:10px">
+          <button class="btn btn-primary btn-sm" id="saveNotify" type="button"
+                  data-i18n="common.save">Save</button>
+          <span id="notifyMsg" class="small muted"></span>
+        </div>
+      </div>
+
+      <!-- This account's own complaints -->
+      <div class="card" style="margin-top:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <h3 style="margin:0" data-i18n="account.mycomplaints">My complaints</h3>
+          <div class="row-actions">
+            <a class="btn btn-primary btn-sm" href="report.html" data-i18n="account.report_first">Report a problem</a>
+            <a class="btn btn-outline btn-sm" href="track.html" data-i18n="account.track_other">Track another complaint</a>
+          </div>
+        </div>
+        <div id="mineState" style="margin-top:14px"></div>
+        <div id="mineTable" class="table-wrap hidden" style="margin-top:14px"></div>
+        <p class="hint" data-i18n="account.notify_where">
+          What was actually sent for a complaint is listed on its track page.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/account.js?v=20261028i"></script>
+</body>
+</html>

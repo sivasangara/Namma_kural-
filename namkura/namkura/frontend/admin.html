@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Configuration â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- Authority area: requires an admin login (also enforced by the API). -->
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAdmin();</script>
+</head>
+<body data-page-title="page.admin">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <h1 data-i18n="admin.title">Administration</h1>
+      <p class="muted" data-i18n="admin.intro">
+        Configure routing and reference data here instead of editing code.
+      </p>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="admin.departments">Department Routing (Suggested Authority)</h2>
+          <button class="btn btn-primary btn-sm" id="addDept">+ <span data-i18n="admin.add_department">Add department</span></button>
+        </div>
+        <div id="deptForm" style="margin:12px 0"></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="admin.th.name">Name</th>
+              <th data-i18n="admin.th.category">Category</th>
+              <th data-i18n="admin.th.description">Description</th>
+              <th data-i18n="admin.th.active">Active</th>
+              <th data-i18n="admin.th.actions">Actions</th>
+            </tr></thead>
+            <tbody id="deptBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="admin.locations">Locality / Zone / Ward Reference</h2>
+          <button class="btn btn-primary btn-sm" id="addLoc">+ <span data-i18n="admin.add_locality">Add locality</span></button>
+        </div>
+        <p class="small muted" data-i18n="admin.location_hint">Ward numbers are intentionally blank until taken from current official GCC data.</p>
+        <div id="locForm" style="margin:12px 0"></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="admin.th.locality">Locality</th>
+              <th data-i18n="admin.th.taluk">Taluk</th>
+              <th data-i18n="admin.th.zone">Zone</th>
+              <th data-i18n="admin.th.ward">Ward</th>
+              <th data-i18n="admin.th.latlon">Lat, Lon</th>
+              <th data-i18n="admin.th.actions">Actions</th>
+            </tr></thead>
+            <tbody id="locBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="admin.accounts">Accounts and roles</h2>
+        </div>
+        <p class="small muted" data-i18n="admin.accounts_hint">Only an administrator can change roles. Registration always creates a citizen account.</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="admin.th.display_name">Display name</th>
+              <th data-i18n="admin.th.role">Role</th>
+              <th data-i18n="admin.th.email">Email</th>
+              <th data-i18n="admin.th.mobile">Mobile</th>
+              <th data-i18n="admin.th.joined">Joined</th>
+              <th data-i18n="admin.th.actions">Actions</th>
+            </tr></thead>
+            <tbody id="accountBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="admin.volunteer_apps">Volunteer applications</h2>
+          <div class="field" style="margin:0">
+            <label for="appStatus" data-i18n="common.status">Status</label>
+            <select id="appStatus">
+              <option value="pending" data-i18n="adm.only_pending">Waiting for review</option>
+              <option value="approved" data-i18n="adm.only_approved">Approved</option>
+              <option value="rejected" data-i18n="adm.only_rejected">Rejected</option>
+              <option value="all" data-i18n="common.all">All</option>
+            </select>
+          </div>
+        </div>
+        <p class="small muted" data-i18n="admin.volunteer_apps_hint">
+          Applying changes nobody's role. Only this approval makes an account a volunteer, and
+          it is recorded with your name. Re-verify identity documents before approving.
+        </p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="admin.th.name">Name</th>
+              <th data-i18n="vol.service_area">Area you can serve</th>
+              <th data-i18n="adm.contact">Contact</th>
+              <th data-i18n="vol.reason">Why do you want to help?</th>
+              <th data-i18n="common.status">Status</th>
+              <th data-i18n="admin.th.joined">Joined</th>
+              <th data-i18n="admin.th.actions">Actions</th>
+            </tr></thead>
+            <tbody id="appBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="admin.volunteer_roster">Volunteer roster</h2>
+          <button class="btn btn-ghost btn-sm" id="reloadRoster" type="button" data-i18n="common.refresh">Refresh</button>
+        </div>
+        <p class="small muted" data-i18n="admin.volunteer_roster_hint">
+          Duty state and task counts only. A volunteer's live position is never shown here.
+        </p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="admin.th.display_name">Display name</th>
+              <th data-i18n="vol.service_area">Area you can serve</th>
+              <th data-i18n="adm.th.duty">On duty</th>
+              <th data-i18n="adm.th.tasks">Tasks</th>
+              <th data-i18n="adm.th.verified">Identity checked</th>
+              <th data-i18n="admin.th.actions">Actions</th>
+            </tr></thead>
+            <tbody id="rosterBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="admin.transparency">Civic transparency publication</h2>
+          <a class="btn btn-ghost btn-sm" href="transparency.html" data-i18n="admin.tp_open">Open the public page</a>
+        </div>
+        <p class="small muted" data-i18n="admin.tp_hint">
+          These switches only decide what the public scorecard shows. Every
+          figure is computed from the complaints already in the database â€” there
+          is no box on this page where a number can be typed in.
+        </p>
+        <div id="tpSetNotice"></div>
+        <div class="form-row">
+          <div class="field">
+            <label for="tpWindow" data-i18n="admin.tp_window">Reporting window (days)</label>
+            <input id="tpWindow" type="number" min="7" max="730" step="1" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="check">
+            <input id="tpPublished" type="checkbox" />
+            <span data-i18n="admin.tp_published">Publish the scorecard to anyone</span>
+          </label>
+          <label class="check">
+            <input id="tpDepts" type="checkbox" />
+            <span data-i18n="admin.tp_depts">Include the department breakdown</span>
+          </label>
+          <label class="check">
+            <input id="tpAreas" type="checkbox" />
+            <span data-i18n="admin.tp_areas">Include the area breakdown</span>
+          </label>
+          <label class="check">
+            <input id="tpTrends" type="checkbox" />
+            <span data-i18n="admin.tp_trends">Include the monthly trend</span>
+          </label>
+        </div>
+        <div class="kv" id="tpSetUpdated" style="margin-top:10px"></div>
+        <div class="btn-group" style="margin-top:12px">
+          <button class="btn btn-primary" id="tpSave" type="button" data-i18n="common.save">Save</button>
+        </div>
+        <p class="small warn-text" style="margin-top:10px" data-i18n="admin.tp_warning">
+          Turning a section off hides numbers, not records: the complaints stay in
+          the database exactly as they are.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="admin.audit">Audit log</h2>
+        </div>
+        <p class="small muted" data-i18n="admin.audit_hint">Recent privileged and security events. Passwords, tokens and contact secrets are never recorded here.</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="admin.th.time">Time</th>
+              <th data-i18n="admin.th.actor">Actor</th>
+              <th data-i18n="admin.th.action">Action</th>
+              <th data-i18n="admin.th.entity">Record</th>
+            </tr></thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/admin.js?v=20261028i"></script>
+</body>
+</html>

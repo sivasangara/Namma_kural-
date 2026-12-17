@@ -1,0 +1,19 @@
+# NammaSolution backend dependencies
+fastapi>=0.110
+uvicorn[standard]>=0.27
+sqlalchemy>=2.0
+pydantic>=2.5
+python-multipart>=0.0.9
+bcrypt>=4.0
+Pillow>=10.0
+pytesseract>=0.3.10
+# MySQL driver (used when DATABASE_URL points at MySQL).
+# The prototype falls back to SQLite if MySQL is not reachable.
+PyMySQL>=1.1
+cryptography>=42.0
+# Reverse geocoding uses the public OpenStreetMap Nominatim API over HTTP.
+requests>=2.31
+# --- Optional: real AI image analysis ---
+# Uncomment and install to connect a real YOLO/OpenCV model later.
+# opencv-python>=4.9
+# ultralytics>=8.1

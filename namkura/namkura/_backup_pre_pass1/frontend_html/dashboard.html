@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authority Dashboard — NammaSolution</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <!-- Leaflet is vendored locally (frontend/vendor/) so the map works offline. -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Authority area: requires an admin login (also enforced by the API). -->
+  <script src="js/auth.js"></script>
+  <script>Auth.requireAdmin();</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h1 data-i18n="dash.title">Authority Dashboard</h1>
+        <a class="btn btn-outline btn-sm" href="analytics.html" data-i18n="nav.analytics">Analytics</a>
+      </div>
+      <div id="protoNote" style="margin-bottom:16px"></div>
+
+      <div id="cards" class="grid grid-4" style="margin-bottom:20px"></div>
+
+      <div class="card">
+        <div class="filters" style="margin-bottom:14px">
+          <div class="field"><label data-i18n="filter.status">Status</label><select id="fStatus"></select></div>
+          <div class="field"><label data-i18n="filter.severity">Severity</label><select id="fSeverity"></select></div>
+          <div class="field"><label data-i18n="filter.category">Category</label><select id="fCategory"></select></div>
+          <div class="field"><label data-i18n="filter.locality">Locality</label><select id="fLocality"></select></div>
+          <div class="field"><label>Search</label><input type="text" id="fSearch" placeholder="ID / description" /></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr>
+              <th data-i18n="tbl.id">Complaint ID</th>
+              <th data-i18n="tbl.date">Date</th>
+              <th data-i18n="tbl.cat">Category</th>
+              <th data-i18n="tbl.problem">Problem</th>
+              <th data-i18n="tbl.loc">Locality</th>
+              <th data-i18n="tbl.sev">Severity</th>
+              <th data-i18n="tbl.status">Status</th>
+              <th data-i18n="tbl.auth">Suggested Authority</th>
+              <th data-i18n="tbl.actions">Actions</th>
+            </tr></thead>
+            <tbody id="tbody"></tbody>
+            <tbody id="emptyRow" class="hidden"><tr><td colspan="9" class="center muted" style="padding:24px">No complaints match the filters.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Detail modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="margin:0">Complaint</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

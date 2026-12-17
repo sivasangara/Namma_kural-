@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deadlines &amp; Escalations â€” Namma Kural</title>
+  <link rel="icon" type="image/png" href="assets/namma-kural-logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127a" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261028i" />
+  <!-- Staff area: department staff and administrators may read it, only an
+       administrator may change a target (also enforced by the API). -->
+  <script src="js/auth.js?v=20261215b"></script>
+  <script>Auth.requireAdmin();</script>
+</head>
+<body data-page-title="page.deadlines">
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h1 data-i18n="dl.title">Deadlines &amp; escalations</h1>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" id="dlRefresh" type="button" data-i18n="common.refresh">Refresh</button>
+          <button class="btn btn-primary btn-sm hidden" id="dlSweep" type="button" data-i18n="dl.run_now">Run a check now</button>
+        </div>
+      </div>
+      <p class="muted" data-i18n="dl.intro">
+        Complaints measured against the target resolution date the server gave
+        them. Nothing on this page is decided by a browser timer: the background
+        check writes the dates, and this page only reads them back.
+      </p>
+
+      <div class="alert alert-info" role="note">
+        <span data-i18n="dl.honesty">
+          A deadline here is an internal service target of this prototype. It is
+          not a statutory period, and a complaint passing its target is not
+          proof that any person or department did anything wrong.
+        </span>
+      </div>
+
+      <div id="dlNotice"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="dl.scheduler_title">Background checks</h2>
+        </div>
+        <div class="kv" id="dlScheduler"></div>
+        <p class="small muted" style="margin-top:10px" data-i18n="dl.scheduler_note">
+          The check runs inside the server process and keeps running after a
+          restart, so no browser has to stay open. "Run a check now" only does
+          one pass immediately; it does not replace the schedule.
+        </p>
+      </div>
+
+      <div id="dlCards" class="grid grid-4" style="margin:20px 0"></div>
+      <p class="small muted" id="dlNoDeadline"></p>
+
+      <div class="card" style="margin-top:16px">
+        <div class="form-row">
+          <div class="field">
+            <label for="dlState" data-i18n="dl.filter_state">Where it stands</label>
+            <select id="dlState">
+              <option value="" data-i18n="common.all">All</option>
+              <option value="open" data-i18n="dl.state.open">Within target</option>
+              <option value="approaching" data-i18n="dl.state.approaching">Close to target</option>
+              <option value="overdue" data-i18n="dl.state.overdue">Past target</option>
+              <option value="met" data-i18n="dl.state.met">Resolved in time</option>
+              <option value="closed" data-i18n="dl.state.closed">Closed after target</option>
+              <option value="no_deadline" data-i18n="dl.state.no_deadline">No target date</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dlCategory" data-i18n="form.category">Problem Category</label>
+            <select id="dlCategory"></select>
+          </div>
+          <div class="field">
+            <label for="dlDept" data-i18n="dl.filter_department">Department</label>
+            <select id="dlDept"></select>
+          </div>
+        </div>
+        <p class="small muted" data-i18n="dl.local_time">
+          Dates and times are shown in your device's own time zone.
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="dl.list_title">Complaints against their target</h2>
+          <span class="small muted" id="dlCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="sr-only" data-i18n="dl.list_title">Complaints against their target</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="dl.col_code">Complaint</th>
+                <th scope="col" data-i18n="dl.col_owner">Department / officer</th>
+                <th scope="col" data-i18n="dl.col_reported">Reported</th>
+                <th scope="col" data-i18n="dl.col_due">Target date</th>
+                <th scope="col" data-i18n="dl.col_left">Time left</th>
+                <th scope="col" data-i18n="dl.col_state">State</th>
+                <th scope="col" data-i18n="dl.col_level">Escalation level</th>
+              </tr>
+            </thead>
+            <tbody id="dlRows"></tbody>
+          </table>
+        </div>
+        <div class="state-box hidden" id="dlEmpty">
+          <div class="state-title" data-i18n="dl.empty_title">Nothing to show</div>
+          <p class="small" data-i18n="dl.empty">No complaint matches this filter.</p>
+        </div>
+        <div class="btn-group" style="margin-top:12px">
+          <button class="btn btn-ghost btn-sm" id="dlPrev" type="button" data-i18n="dl.prev">Previous page</button>
+          <button class="btn btn-ghost btn-sm" id="dlNext" type="button" data-i18n="dl.next">Next page</button>
+          <span class="small muted" id="dlPageInfo"></span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="dl.esc_title">Escalation history</h2>
+        </div>
+        <p class="small muted" data-i18n="dl.esc_note">
+          Every row is an event the server already recorded: when a level fired,
+          why, and to whom it was addressed. A notification is only counted here
+          once; the same overdue complaint is not announced again on every check.
+        </p>
+        <div id="dlEscalations"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <h2 style="font-size:1.2rem" data-i18n="dl.rules_title">Service targets</h2>
+          <button class="btn btn-outline btn-sm hidden" id="dlAddRule" type="button" data-i18n="dl.add_rule">Add a target</button>
+        </div>
+        <p class="small muted" data-i18n="dl.rules_note">
+          The most specific matching rule is used: category and severity and
+          department, then category and severity, then category, then severity,
+          then the department default, then the application default.
+        </p>
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="sr-only" data-i18n="dl.rules_title">Service targets</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="dl.rule_category">Category</th>
+                <th scope="col" data-i18n="dl.rule_severity">Severity</th>
+                <th scope="col" data-i18n="dl.rule_department">Department</th>
+                <th scope="col" data-i18n="dl.rule_hours">Target</th>
+                <th scope="col" data-i18n="dl.rule_interval">Escalate every</th>
+                <th scope="col" data-i18n="dl.rule_max">Maximum level</th>
+                <th scope="col" data-i18n="dl.rule_active">In force</th>
+                <th scope="col" data-i18n="common.actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dlRuleRows"></tbody>
+          </table>
+        </div>
+        <div class="state-box hidden" id="dlRulesEmpty">
+          <div class="state-title" data-i18n="dl.no_rules_title">No targets configured</div>
+          <p class="small" id="dlNoRules" data-i18n="dl.no_rules">
+            No rules are configured, so the application default target applies
+            to every complaint.
+          </p>
+        </div>
+
+        <div id="dlRuleForm" class="hidden" style="margin-top:16px">
+          <h3 style="font-size:1rem" id="dlRuleFormTitle" data-i18n="dl.add_rule">Add a target</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="dlfCategory" data-i18n="dl.rule_category">Category</label>
+              <select id="dlfCategory"></select>
+            </div>
+            <div class="field">
+              <label for="dlfSeverity" data-i18n="dl.rule_severity">Severity</label>
+              <select id="dlfSeverity"></select>
+            </div>
+            <div class="field">
+              <label for="dlfDept" data-i18n="dl.rule_department">Department</label>
+              <select id="dlfDept"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="dlfHours" data-i18n="dl.rule_hours">Target</label>
+              <input id="dlfHours" type="number" min="1" max="8760" step="1" value="72" />
+              <span class="small muted" data-i18n="dl.unit_hours_hint">Hours from the complaint being reported.</span>
+            </div>
+            <div class="field">
+              <label for="dlfInterval" data-i18n="dl.rule_interval">Escalate every</label>
+              <input id="dlfInterval" type="number" min="1" max="720" step="1" value="24" />
+            </div>
+            <div class="field">
+              <label for="dlfMax" data-i18n="dl.rule_max">Maximum level</label>
+              <input id="dlfMax" type="number" min="1" max="5" step="1" value="2" />
+            </div>
+          </div>
+          <div class="field">
+            <label style="display:flex;gap:8px;align-items:center">
+              <input id="dlfActive" type="checkbox" checked />
+              <span data-i18n="dl.rule_active">In force</span>
+            </label>
+          </div>
+          <p class="small warn-text" data-i18n="dl.rule_effect">
+            Changing a target does not rewrite the dates already given to
+            existing complaints; they keep the deadline they were measured
+            against. New complaints use the rule in force when they arrive.
+          </p>
+          <div class="btn-group" style="margin-top:12px">
+            <button class="btn btn-primary" id="dlRuleSave" type="button" data-i18n="common.save">Save</button>
+            <button class="btn btn-ghost" id="dlRuleCancel" type="button" data-i18n="common.cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="small muted" style="margin-top:16px" data-i18n="dl.demo_note">
+        Complaints marked "Demo Record" come from this prototype's sample data.
+        Their deadlines are real calculations on sample rows, not government
+        service commitments.
+      </p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/i18n.js?v=20261215b"></script>
+  <script src="js/api.js?v=20261215d"></script>
+  <script src="js/app.js?v=20261215b"></script>
+  <script src="js/voice.js?v=20261030i"></script>
+  <script src="js/assistant.js?v=20261030b"></script>
+  <script src="js/voice-navigation.js?v=20261127a"></script>
+  <script src="js/deadlines.js?v=20261028i"></script>
+</body>
+</html>
