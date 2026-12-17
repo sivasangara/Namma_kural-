@@ -1,368 +1,134 @@
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:53922 - "GET /api/traffic/health HTTP/1.1" 200 OK
-INFO:     ::1:63066 - "GET / HTTP/1.1" 200 OK
-INFO:     ::1:63066 - "GET /css/style.css?v=20261127a HTTP/1.1" 304 Not Modified
-INFO:     ::1:63066 - "GET /js/auth.js?v=20261215b HTTP/1.1" 304 Not Modified
-INFO:     ::1:55335 - "GET /js/i18n.js?v=20261215b HTTP/1.1" 304 Not Modified
-INFO:     ::1:64432 - "GET /js/api.js?v=20261215d HTTP/1.1" 304 Not Modified
-INFO:     ::1:59074 - "GET /js/app.js?v=20261215b HTTP/1.1" 304 Not Modified
-INFO:     ::1:51528 - "GET /js/voice-navigation.js?v=20261127a HTTP/1.1" 304 Not Modified
-INFO:     ::1:64662 - "POST /api/assistant/chat HTTP/1.1" 200 OK
-INFO:     ::1:50114 - "GET /respond.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:50114 - "GET /login.html?next=account.html HTTP/1.1" 200 OK
-INFO:     ::1:51906 - "GET /index.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:58927 - "GET /map.html HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/14/11842/7598.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/14/11843/7598.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/14/11843/7599.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/14/11842/7599.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/14/11842/7597.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/tiles/14/11840/7598.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/14/11840/7599.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/14/11841/7599.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/14/11840/7597.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/14/11845/7597.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/14/11844/7598.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/14/11841/7598.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/tiles/14/11841/7600.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/14/11845/7599.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/14/11840/7600.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/14/11841/7597.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/14/11843/7600.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/14/11842/7600.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/tiles/14/11844/7600.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/14/11845/7600.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/14/11845/7598.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/14/11844/7599.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/14/11844/7597.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/14/11843/7597.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/14/11844/7601.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/14/11843/7601.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/14/11840/7601.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/14/11842/7601.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/14/11841/7601.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/14/11845/7601.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/12/2961/1899.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/12/2960/1899.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/12/2960/1900.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/tiles/12/2961/1898.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/12/2961/1900.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/12/2960/1898.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/12/2961/1901.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/12/2959/1899.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/12/2960/1901.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/12/2959/1900.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/12/2959/1898.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/tiles/12/2962/1899.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/12/2962/1900.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/12/2962/1898.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/12/2959/1901.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/12/2962/1901.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/12/2958/1899.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/tiles/12/2963/1899.png HTTP/1.1" 200 OK
-INFO:     ::1:49912 - "GET /api/tiles/12/2963/1900.png HTTP/1.1" 200 OK
-INFO:     ::1:64056 - "GET /api/tiles/12/2958/1900.png HTTP/1.1" 200 OK
-INFO:     ::1:62853 - "GET /api/tiles/12/2963/1898.png HTTP/1.1" 200 OK
-INFO:     ::1:61456 - "GET /api/tiles/12/2958/1898.png HTTP/1.1" 200 OK
-INFO:     ::1:58927 - "GET /api/tiles/12/2958/1901.png HTTP/1.1" 200 OK
-INFO:     ::1:60355 - "GET /api/tiles/12/2963/1901.png HTTP/1.1" 200 OK
-INFO:     ::1:54733 - "GET /priorities.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:54733 - "GET /api/complaints/priority-areas HTTP/1.1" 200 OK
-INFO:     ::1:56744 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:56744 - "GET /report.html HTTP/1.1" 200 OK
-INFO:     ::1:56744 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:53478 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:53478 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:53478 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:57169 - "POST /api/assistant/chat HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /track.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:55267 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/13/5921/3801.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/13/5921/3800.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/13/5922/3801.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/13/5921/3799.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/13/5922/3800.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/13/5922/3799.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/13/5920/3801.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/13/5919/3800.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/13/5920/3800.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/13/5923/3800.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/13/5923/3801.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/13/5924/3800.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/13/5920/3799.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/13/5924/3799.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/13/5919/3801.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/13/5919/3799.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/13/5924/3801.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/13/5923/3799.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/14/11843/7602.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/14/11844/7603.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/14/11842/7602.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/14/11842/7603.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/14/11844/7602.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/14/11843/7603.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/14/11841/7602.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/14/11845/7602.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/14/11845/7603.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/14/11841/7603.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/15/23686/15203.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/15/23687/15203.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/15/23686/15204.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/15/23687/15204.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/15/23686/15202.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/15/23687/15202.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/15/23685/15203.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/15/23685/15202.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/15/23688/15203.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/15/23685/15204.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/15/23688/15204.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/15/23688/15202.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/15/23685/15205.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/15/23686/15205.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/15/23688/15205.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/15/23687/15205.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/15/23684/15203.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/15/23689/15203.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/15/23689/15202.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/15/23684/15204.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/15/23684/15202.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/15/23684/15205.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/15/23689/15204.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/15/23689/15205.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/16/47375/30408.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/16/47373/30409.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/16/47374/30408.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/16/47374/30409.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/16/47373/30408.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/16/47375/30409.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/16/47373/30407.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/16/47374/30410.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/16/47374/30407.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/16/47372/30408.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/16/47375/30407.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/16/47375/30410.png HTTP/1.1" 200 OK
-INFO:     ::1:59120 - "GET /api/tiles/16/47376/30409.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/16/47373/30410.png HTTP/1.1" 200 OK
-INFO:     ::1:49198 - "GET /api/tiles/16/47376/30407.png HTTP/1.1" 200 OK
-INFO:     ::1:52069 - "GET /api/tiles/16/47376/30408.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/16/47372/30407.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/16/47376/30410.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/16/47372/30409.png HTTP/1.1" 200 OK
-INFO:     ::1:55267 - "GET /api/tiles/16/47372/30410.png HTTP/1.1" 200 OK
-INFO:     ::1:52979 - "GET /api/tiles/17/94748/60818.png HTTP/1.1" 200 OK
-INFO:     ::1:55457 - "GET /api/tiles/17/94748/60819.png HTTP/1.1" 200 OK
-INFO:     ::1:52454 - "GET /api/tiles/17/94747/60819.png HTTP/1.1" 200 OK
-INFO:     ::1:51070 - "GET /water-intelligence.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:51070 - "GET /css/water-intelligence.css?v=20261215d HTTP/1.1" 304 Not Modified
-INFO:     ::1:50060 - "GET /js/i18n.js?v=20261215d HTTP/1.1" 304 Not Modified
-INFO:     ::1:54845 - "GET /js/water-intelligence.js?v=20261215d HTTP/1.1" 304 Not Modified
-INFO:     ::1:53009 - "GET /api/water/consumption HTTP/1.1" 200 OK
-INFO:     ::1:58473 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:54845 - "GET /api/water/predictions HTTP/1.1" 200 OK
-INFO:     ::1:64233 - "GET /api/water/recommendations HTTP/1.1" 200 OK
-INFO:     ::1:50060 - "GET /api/water/availability HTTP/1.1" 200 OK
-INFO:     ::1:51070 - "GET /api/water/alerts HTTP/1.1" 200 OK
-INFO:     ::1:51070 - "GET /api/water/reports HTTP/1.1" 200 OK
-INFO:     ::1:49940 - "GET /local-jobs.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:49940 - "GET /css/local-jobs.css?v=20261215a HTTP/1.1" 304 Not Modified
-INFO:     ::1:49940 - "GET /js/i18n.js?v=20261215c HTTP/1.1" 304 Not Modified
-INFO:     ::1:62586 - "GET /js/local-jobs.js?v=20261215i HTTP/1.1" 304 Not Modified
-INFO:     ::1:62586 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:62586 - "GET /api/jobs HTTP/1.1" 200 OK
-INFO:     ::1:62127 - "GET /traffic-pulse.html HTTP/1.1" 200 OK
-INFO:     ::1:62127 - "GET /traffic-pulse-assets/app.js HTTP/1.1" 200 OK
-INFO:     ::1:56025 - "GET /traffic-pulse-assets/traffic-pulse.css HTTP/1.1" 200 OK
-INFO:     ::1:55486 - "GET /js/api.js?v=20261028i HTTP/1.1" 200 OK
-INFO:     ::1:51721 - "GET /js/app.js?v=20261030a HTTP/1.1" 304 Not Modified
-INFO:     ::1:55162 - "GET /js/i18n.js?v=20261030h HTTP/1.1" 304 Not Modified
-INFO:     ::1:62127 - "GET /api/traffic/places HTTP/1.1" 200 OK
-INFO:     ::1:62127 - "POST /api/traffic/predict HTTP/1.1" 200 OK
-INFO:     ::1:55486 - "POST /api/traffic/route HTTP/1.1" 200 OK
-INFO:     ::1:55162 - "POST /api/traffic/forecast HTTP/1.1" 200 OK
-INFO:     ::1:56955 - "GET /volunteer.html HTTP/1.1" 200 OK
-INFO:     ::1:58672 - "GET /api/complaints/priority-areas HTTP/1.1" 200 OK
-INFO:     ::1:52432 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:52432 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:52432 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:52432 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:58801 - "GET /dashboard.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:58801 - "GET /login.html?next=dashboard.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:52819 - "GET /api/transparency HTTP/1.1" 200 OK
-INFO:     ::1:63776 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:63863 - "GET /api/complaints/priority-areas HTTP/1.1" 200 OK
-INFO:     ::1:63863 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:49986 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:49986 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:49986 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:59161 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:59131 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     ::1:59131 - "GET /account.html HTTP/1.1" 200 OK
-INFO:     ::1:59131 - "GET /js/account.js?v=20261028i HTTP/1.1" 304 Not Modified
-INFO:     ::1:59131 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     ::1:59209 - "GET /api/auth/me HTTP/1.1" 200 OK
-INFO:     ::1:55449 - "GET /api/complaints/mine HTTP/1.1" 200 OK
-INFO:     ::1:55449 - "GET /favicon.ico HTTP/1.1" 404 Not Found
-INFO:     ::1:55449 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:51658 - "GET /api/rapid-reports/mine HTTP/1.1" 200 OK
-INFO:     ::1:55420 - "GET /api/location/reverse?lat=12.845471508635594&lon=80.22939667002498 HTTP/1.1" 200 OK
-INFO:     ::1:54833 - "POST /api/rapid-reports HTTP/1.1" 200 OK
-INFO:     ::1:54833 - "GET /api/rapid-reports/mine HTTP/1.1" 200 OK
-INFO:     ::1:51654 - "GET /api/complaints/priority-areas HTTP/1.1" 200 OK
-INFO:     ::1:49721 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:60406 - "GET /api/complaints/priorities?locality=Semmancheri HTTP/1.1" 200 OK
-INFO:     ::1:60406 - "POST /api/complaints/RR-2026-0002/priority-vote HTTP/1.1" 200 OK
-INFO:     ::1:60406 - "GET /api/complaints/priorities?locality=Semmancheri HTTP/1.1" 200 OK
-INFO:     ::1:59429 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:59429 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:59429 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/location/search?q=thanjavur HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/location/search?q=navalur+omr HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/route-planner/hazards HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/tiles/12/2953/1913.png HTTP/1.1" 200 OK
-INFO:     ::1:52163 - "GET /api/tiles/12/2954/1913.png HTTP/1.1" 200 OK
-INFO:     ::1:62072 - "GET /api/tiles/12/2953/1912.png HTTP/1.1" 200 OK
-INFO:     ::1:60235 - "GET /api/tiles/12/2954/1912.png HTTP/1.1" 200 OK
-INFO:     ::1:61582 - "GET /api/tiles/12/2953/1914.png HTTP/1.1" 200 OK
-INFO:     ::1:60044 - "GET /api/tiles/12/2954/1914.png HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/tiles/12/2956/1913.png HTTP/1.1" 200 OK
-INFO:     ::1:52163 - "GET /api/tiles/12/2956/1912.png HTTP/1.1" 200 OK
-INFO:     ::1:62072 - "GET /api/tiles/12/2956/1914.png HTTP/1.1" 200 OK
-INFO:     ::1:60235 - "GET /api/tiles/12/2952/1913.png HTTP/1.1" 200 OK
-INFO:     ::1:61582 - "GET /api/tiles/12/2955/1913.png HTTP/1.1" 200 OK
-INFO:     ::1:60044 - "GET /api/tiles/12/2952/1912.png HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/tiles/12/2955/1912.png HTTP/1.1" 200 OK
-INFO:     ::1:62072 - "GET /api/tiles/12/2952/1914.png HTTP/1.1" 200 OK
-INFO:     ::1:60235 - "GET /api/tiles/12/2951/1912.png HTTP/1.1" 200 OK
-INFO:     ::1:52163 - "GET /api/tiles/12/2951/1913.png HTTP/1.1" 200 OK
-INFO:     ::1:60044 - "GET /api/tiles/12/2951/1914.png HTTP/1.1" 200 OK
-INFO:     ::1:61582 - "GET /api/tiles/12/2955/1914.png HTTP/1.1" 200 OK
-INFO:     ::1:62072 - "GET /api/tiles/8/184/120.png HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/tiles/8/183/118.png HTTP/1.1" 200 OK
-INFO:     ::1:61582 - "GET /api/tiles/8/184/119.png HTTP/1.1" 200 OK
-INFO:     ::1:60044 - "GET /api/tiles/8/183/119.png HTTP/1.1" 200 OK
-INFO:     ::1:60235 - "GET /api/tiles/8/184/118.png HTTP/1.1" 200 OK
-INFO:     ::1:52163 - "GET /api/tiles/8/185/119.png HTTP/1.1" 200 OK
-INFO:     ::1:52163 - "GET /api/tiles/8/185/118.png HTTP/1.1" 200 OK
-INFO:     ::1:60235 - "GET /api/tiles/8/182/118.png HTTP/1.1" 200 OK
-INFO:     ::1:60044 - "GET /api/tiles/8/182/119.png HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/tiles/8/183/120.png HTTP/1.1" 200 OK
-INFO:     ::1:62072 - "GET /api/tiles/8/185/120.png HTTP/1.1" 200 OK
-INFO:     ::1:61582 - "GET /api/tiles/8/186/119.png HTTP/1.1" 200 OK
-INFO:     ::1:52163 - "GET /api/tiles/8/182/120.png HTTP/1.1" 200 OK
-INFO:     ::1:60235 - "GET /api/tiles/8/186/118.png HTTP/1.1" 200 OK
-INFO:     ::1:64642 - "GET /api/tiles/8/186/120.png HTTP/1.1" 200 OK
-INFO:     ::1:64976 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:64976 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:54628 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:54628 - "GET /api/complaints/map HTTP/1.1" 200 OK
-INFO:     ::1:54628 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
-INFO:     ::1:49957 - "GET /traffic-pulse.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:49957 - "GET /traffic-pulse-assets/app.js HTTP/1.1" 304 Not Modified
-INFO:     ::1:63366 - "GET /traffic-pulse-assets/traffic-pulse.css HTTP/1.1" 304 Not Modified
-INFO:     ::1:63366 - "GET /api/traffic/places HTTP/1.1" 200 OK
-INFO:     ::1:63366 - "POST /api/traffic/predict HTTP/1.1" 200 OK
-INFO:     ::1:49957 - "POST /api/traffic/route HTTP/1.1" 200 OK
-INFO:     ::1:60618 - "POST /api/traffic/forecast HTTP/1.1" 200 OK
-INFO:     ::1:54167 - "POST /api/traffic/predict HTTP/1.1" 200 OK
-INFO:     ::1:58803 - "POST /api/traffic/route HTTP/1.1" 200 OK
-INFO:     ::1:53434 - "POST /api/traffic/forecast HTTP/1.1" 200 OK
-INFO:     ::1:49999 - "GET /api/water/predictions HTTP/1.1" 200 OK
-INFO:     ::1:49913 - "GET /api/water/consumption HTTP/1.1" 200 OK
-INFO:     ::1:55766 - "GET /api/water/availability HTTP/1.1" 200 OK
-INFO:     ::1:52044 - "GET /api/water/recommendations HTTP/1.1" 200 OK
-INFO:     ::1:59097 - "GET /api/water/alerts HTTP/1.1" 200 OK
-INFO:     ::1:49227 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:49227 - "GET /api/water/reports HTTP/1.1" 200 OK
-INFO:     ::1:59839 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:59839 - "GET /api/jobs HTTP/1.1" 200 OK
-INFO:     ::1:59839 - "GET /api/jobs/profile HTTP/1.1" 200 OK
-INFO:     ::1:55698 - "GET /api/projects?include_demo=true&limit=500 HTTP/1.1" 200 OK
-INFO:     ::1:64997 - "GET /api/transparency HTTP/1.1" 200 OK
-INFO:     ::1:50636 - "POST /api/assistant/chat HTTP/1.1" 200 OK
-INFO:     ::1:54992 - "GET /admin.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:54992 - "GET /api/admin/transparency HTTP/1.1" 200 OK
-INFO:     ::1:62240 - "GET /api/admin/departments HTTP/1.1" 200 OK
-INFO:     ::1:54727 - "GET /api/admin/accounts HTTP/1.1" 200 OK
-INFO:     ::1:62851 - "GET /api/admin/volunteer-applications?status=pending HTTP/1.1" 200 OK
-INFO:     ::1:65008 - "GET /api/admin/locations HTTP/1.1" 200 OK
-INFO:     ::1:64960 - "GET /api/admin/volunteers HTTP/1.1" 200 OK
-INFO:     ::1:54992 - "GET /api/admin/audit-logs?limit=50 HTTP/1.1" 200 OK
-INFO:     ::1:50565 - "GET /api/complaints/NS-2026-0002 HTTP/1.1" 200 OK
-INFO:     ::1:50565 - "GET /api/complaints/NS-2026-0002/notifications HTTP/1.1" 200 OK
-INFO:     ::1:50565 - "GET /api/tiles/16/47371/30395.png HTTP/1.1" 200 OK
-INFO:     ::1:58257 - "GET /api/tiles/16/47372/30395.png HTTP/1.1" 200 OK
-INFO:     ::1:58136 - "GET /api/tiles/16/47371/30396.png HTTP/1.1" 200 OK
-INFO:     ::1:58699 - "GET /api/tiles/16/47372/30396.png HTTP/1.1" 200 OK
-INFO:     ::1:54893 - "GET /api/tiles/16/47370/30395.png HTTP/1.1" 200 OK
-INFO:     ::1:59123 - "GET /api/tiles/16/47373/30395.png HTTP/1.1" 200 OK
-INFO:     ::1:50565 - "GET /api/tiles/16/47370/30396.png HTTP/1.1" 200 OK
-INFO:     ::1:58257 - "GET /api/tiles/16/47373/30396.png HTTP/1.1" 200 OK
-INFO:     ::1:53529 - "GET /my-activity.html HTTP/1.1" 200 OK
-INFO:     ::1:53529 - "GET /js/my_activity.js?v=20261029j HTTP/1.1" 304 Not Modified
-INFO:     ::1:53529 - "GET /api/complaints/mine HTTP/1.1" 200 OK
-INFO:     ::1:56481 - "POST /api/auth/logout HTTP/1.1" 200 OK
-INFO:     ::1:56481 - "GET /index.html?signedout=1 HTTP/1.1" 304 Not Modified
-INFO:     ::1:56481 - "GET /login.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:50835 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     ::1:50835 - "GET /volunteer-dashboard.html HTTP/1.1" 304 Not Modified
-INFO:     ::1:50835 - "GET /api/volunteer/complaints HTTP/1.1" 200 OK
-INFO:     ::1:62879 - "GET /api/volunteer/me HTTP/1.1" 200 OK
-INFO:     ::1:56005 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:54274 - "GET /api/volunteer/complaints HTTP/1.1" 200 OK
-INFO:     ::1:50876 - "GET /api/volunteer/me HTTP/1.1" 200 OK
-INFO:     ::1:50062 - "GET /repair-verification.html?code=RR-2026-0004 HTTP/1.1" 200 OK
-INFO:     ::1:50062 - "GET /js/repair.js?v=20261215c HTTP/1.1" 200 OK
-INFO:     ::1:50062 - "GET /api/complaints/mine HTTP/1.1" 200 OK
-INFO:     ::1:62752 - "GET /api/repair/RR-2026-0004 HTTP/1.1" 200 OK
-INFO:     ::1:59210 - "POST /api/auth/logout HTTP/1.1" 200 OK
-INFO:     ::1:52530 - "GET /api/water/predictions HTTP/1.1" 200 OK
-INFO:     ::1:54260 - "GET /api/water/consumption HTTP/1.1" 200 OK
-INFO:     ::1:54776 - "GET /api/water/recommendations HTTP/1.1" 200 OK
-INFO:     ::1:64611 - "GET /api/water/availability HTTP/1.1" 200 OK
-INFO:     ::1:65149 - "GET /api/water/alerts HTTP/1.1" 200 OK
-INFO:     ::1:62331 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:62331 - "GET /api/water/reports HTTP/1.1" 200 OK
-INFO:     ::1:51026 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:51274 - "GET /api/complaints/priority-areas HTTP/1.1" 200 OK
-INFO:     ::1:61637 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:50668 - "GET /api/complaints/priority-areas HTTP/1.1" 200 OK
-INFO:     ::1:59072 - "GET /api/location/localities HTTP/1.1" 200 OK
-INFO:     ::1:64506 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     ::1:64506 - "GET /api/analytics HTTP/1.1" 200 OK
-INFO:     ::1:53618 - "GET /api/admin/rapid-reports?scope=open HTTP/1.1" 200 OK
-INFO:     ::1:61461 - "GET /api/admin/complaints HTTP/1.1" 200 OK
-INFO:     ::1:55365 - "GET /api/admin/transparency HTTP/1.1" 200 OK
-INFO:     ::1:60065 - "GET /api/admin/volunteer-applications?status=pending HTTP/1.1" 200 OK
-INFO:     ::1:58239 - "GET /api/admin/departments HTTP/1.1" 200 OK
-INFO:     ::1:55903 - "GET /api/admin/accounts HTTP/1.1" 200 OK
-INFO:     ::1:60773 - "GET /api/admin/locations HTTP/1.1" 200 OK
-INFO:     ::1:59544 - "GET /api/admin/volunteers HTTP/1.1" 200 OK
-INFO:     ::1:55365 - "GET /api/admin/audit-logs?limit=50 HTTP/1.1" 200 OK
-INFO:     ::1:58988 - "GET /api/analytics HTTP/1.1" 200 OK
-INFO:     ::1:50193 - "GET /api/admin/rapid-reports?scope=open HTTP/1.1" 200 OK
-INFO:     ::1:62715 - "GET /api/admin/complaints HTTP/1.1" 200 OK
-INFO:     ::1:59478 - "GET /api/admin/transparency HTTP/1.1" 200 OK
-INFO:     ::1:53252 - "GET /api/admin/departments HTTP/1.1" 200 OK
-INFO:     ::1:55975 - "GET /api/admin/volunteer-applications?status=pending HTTP/1.1" 200 OK
-INFO:     ::1:50736 - "GET /api/admin/locations HTTP/1.1" 200 OK
-INFO:     ::1:65097 - "GET /api/admin/accounts HTTP/1.1" 200 OK
-INFO:     ::1:59478 - "GET /api/admin/audit-logs?limit=50 HTTP/1.1" 200 OK
-INFO:     ::1:53833 - "GET /api/admin/volunteers HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:62981 - "GET /api/traffic/health HTTP/1.1" 200 OK
+INFO:     ::1:49777 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     ::1:49777 - "GET /js/auth.js?v=20261215b HTTP/1.1" 304 Not Modified
+INFO:     ::1:60868 - "GET /js/i18n.js?v=20261215b HTTP/1.1" 304 Not Modified
+INFO:     ::1:53287 - "GET /js/api.js?v=20261215d HTTP/1.1" 304 Not Modified
+INFO:     ::1:60013 - "GET /js/app.js?v=20261215b HTTP/1.1" 304 Not Modified
+INFO:     ::1:50961 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     ::1:59968 - "GET /index.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:53045 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     ::1:60447 - "GET /map.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:60447 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     ::1:60447 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     ::1:60447 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
+INFO:     ::1:62760 - "GET /report.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:62760 - "GET /api/location/localities HTTP/1.1" 200 OK
+INFO:     ::1:54154 - "POST /api/ai/analyze HTTP/1.1" 200 OK
+INFO:     ::1:56015 - "GET /api/tiles/16/47371/30409.png HTTP/1.1" 200 OK
+INFO:     ::1:65187 - "GET /api/tiles/16/47371/30410.png HTTP/1.1" 200 OK
+INFO:     ::1:54154 - "GET /api/location/reverse?lat=12.845436625053548&lon=80.2294044153885 HTTP/1.1" 200 OK
+INFO:     ::1:59672 - "POST /api/complaints HTTP/1.1" 200 OK
+INFO:     ::1:57554 - "GET /track.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:57554 - "GET /api/complaints/NS-2026-0011 HTTP/1.1" 200 OK
+INFO:     ::1:57554 - "GET /api/complaints/NS-2026-0011/notifications HTTP/1.1" 401 Unauthorized
+INFO:     ::1:54190 - "GET /volunteer.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:54190 - "GET /js/volunteer.js?v=20261127b HTTP/1.1" 304 Not Modified
+INFO:     ::1:54190 - "GET /login.html?next=account.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:54190 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     ::1:54190 - "GET /account.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:52823 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     ::1:58163 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     ::1:54190 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     ::1:54190 - "GET /respond.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:54190 - "GET /api/location/localities HTTP/1.1" 200 OK
+INFO:     ::1:58163 - "GET /api/rapid-reports/mine HTTP/1.1" 200 OK
+INFO:     ::1:61873 - "GET /api/location/reverse?lat=12.845404771469328&lon=80.22936528846806 HTTP/1.1" 200 OK
+INFO:     ::1:61601 - "POST /api/rapid-reports HTTP/1.1" 200 OK
+INFO:     ::1:61601 - "GET /api/rapid-reports/mine HTTP/1.1" 200 OK
+INFO:     ::1:53016 - "GET /volunteer-dashboard.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:53016 - "GET /api/volunteer/complaints HTTP/1.1" 200 OK
+INFO:     ::1:56412 - "GET /api/volunteer/me HTTP/1.1" 200 OK
+INFO:     ::1:54057 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     ::1:54057 - "GET /api/complaints/map HTTP/1.1" 200 OK
+INFO:     ::1:54057 - "GET /api/complaints/road-dna HTTP/1.1" 200 OK
+INFO:     ::1:54348 - "GET /api/location/search?q=thanjavur HTTP/1.1" 200 OK
+INFO:     ::1:54348 - "GET /api/location/search?q=navalur+omr HTTP/1.1" 200 OK
+INFO:     ::1:54348 - "GET /api/route-planner/hazards HTTP/1.1" 200 OK
+INFO:     ::1:61563 - "GET /traffic-pulse.html HTTP/1.1" 200 OK
+INFO:     ::1:61563 - "GET /traffic-pulse-assets/app.js HTTP/1.1" 200 OK
+INFO:     ::1:52811 - "GET /traffic-pulse-assets/traffic-pulse.css HTTP/1.1" 200 OK
+INFO:     ::1:55143 - "GET /js/i18n.js?v=20261030h HTTP/1.1" 304 Not Modified
+INFO:     ::1:52388 - "GET /js/app.js?v=20261030a HTTP/1.1" 304 Not Modified
+INFO:     ::1:58498 - "GET /js/api.js?v=20261028i HTTP/1.1" 304 Not Modified
+INFO:     ::1:58498 - "GET /api/traffic/places HTTP/1.1" 200 OK
+INFO:     ::1:52388 - "POST /api/traffic/predict HTTP/1.1" 200 OK
+INFO:     ::1:52811 - "POST /api/traffic/route HTTP/1.1" 200 OK
+INFO:     ::1:52811 - "POST /api/traffic/predict HTTP/1.1" 200 OK
+INFO:     ::1:62965 - "POST /api/traffic/route HTTP/1.1" 200 OK
+INFO:     ::1:62348 - "POST /api/traffic/forecast HTTP/1.1" 200 OK
+INFO:     ::1:62348 - "GET /water-intelligence.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:62348 - "GET /css/water-intelligence.css?v=20261215d HTTP/1.1" 304 Not Modified
+INFO:     ::1:58738 - "GET /js/i18n.js?v=20261215d HTTP/1.1" 304 Not Modified
+INFO:     ::1:58738 - "GET /js/water-intelligence.js?v=20261215d HTTP/1.1" 304 Not Modified
+INFO:     ::1:57405 - "GET /api/water/consumption HTTP/1.1" 200 OK
+INFO:     ::1:52129 - "GET /api/location/localities HTTP/1.1" 200 OK
+INFO:     ::1:62348 - "GET /api/water/predictions HTTP/1.1" 200 OK
+INFO:     ::1:58738 - "GET /api/water/availability HTTP/1.1" 200 OK
+INFO:     ::1:59344 - "GET /api/water/recommendations HTTP/1.1" 200 OK
+INFO:     ::1:61020 - "GET /api/water/alerts HTTP/1.1" 200 OK
+INFO:     ::1:61020 - "GET /api/water/reports HTTP/1.1" 200 OK
+INFO:     ::1:52263 - "GET /local-jobs.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:52263 - "GET /css/local-jobs.css?v=20261215a HTTP/1.1" 304 Not Modified
+INFO:     ::1:52263 - "GET /js/i18n.js?v=20261215c HTTP/1.1" 304 Not Modified
+INFO:     ::1:65503 - "GET /js/local-jobs.js?v=20261215i HTTP/1.1" 304 Not Modified
+INFO:     ::1:65503 - "GET /api/location/localities HTTP/1.1" 200 OK
+INFO:     ::1:65503 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     ::1:65503 - "GET /api/jobs/profile HTTP/1.1" 200 OK
+INFO:     ::1:53724 - "GET /budget.html HTTP/1.1" 200 OK
+INFO:     ::1:53724 - "GET /api/projects?include_demo=true&limit=500 HTTP/1.1" 200 OK
+INFO:     ::1:51279 - "GET /transparency.html HTTP/1.1" 200 OK
+INFO:     ::1:51279 - "GET /api/transparency HTTP/1.1" 200 OK
+INFO:     ::1:52074 - "GET /my-activity.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:52074 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     ::1:64823 - "GET /api/volunteer/me HTTP/1.1" 200 OK
+INFO:     ::1:62400 - "GET /api/volunteer/complaints HTTP/1.1" 200 OK
+INFO:     ::1:56120 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     ::1:56120 - "GET /index.html?signedout=1 HTTP/1.1" 304 Not Modified
+INFO:     ::1:56120 - "GET /login.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:56120 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     ::1:56120 - "GET /dashboard.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:53095 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     ::1:61345 - "GET /api/admin/rapid-reports?scope=open HTTP/1.1" 200 OK
+INFO:     ::1:56120 - "GET /api/admin/complaints HTTP/1.1" 200 OK
+INFO:     ::1:64231 - "GET /admin.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:64231 - "GET /api/admin/departments HTTP/1.1" 200 OK
+INFO:     ::1:50753 - "GET /api/admin/transparency HTTP/1.1" 200 OK
+INFO:     ::1:55575 - "GET /api/admin/accounts HTTP/1.1" 200 OK
+INFO:     ::1:52105 - "GET /api/admin/locations HTTP/1.1" 200 OK
+INFO:     ::1:63334 - "GET /api/admin/volunteer-applications?status=pending HTTP/1.1" 200 OK
+INFO:     ::1:56264 - "GET /api/admin/volunteers HTTP/1.1" 200 OK
+INFO:     ::1:64231 - "GET /api/admin/audit-logs?limit=50 HTTP/1.1" 200 OK
+INFO:     ::1:52804 - "GET /api/complaints/mine HTTP/1.1" 200 OK
+INFO:     ::1:54143 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     ::1:63006 - "GET /api/admin/rapid-reports?scope=open HTTP/1.1" 200 OK
+INFO:     ::1:52804 - "GET /api/admin/complaints HTTP/1.1" 200 OK
+INFO:     ::1:59500 - "GET /priorities.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:59500 - "GET /js/priorities.js?v=20261127c HTTP/1.1" 304 Not Modified
+INFO:     ::1:58215 - "GET /api/complaints/priority-areas HTTP/1.1" 200 OK
+INFO:     ::1:59500 - "GET /api/location/localities HTTP/1.1" 200 OK
+INFO:     ::1:56910 - "GET /api/complaints/priorities?locality=Semmancheri HTTP/1.1" 200 OK
+INFO:     ::1:56910 - "POST /api/complaints/RR-2026-0003/priority-vote HTTP/1.1" 200 OK
+INFO:     ::1:56910 - "GET /api/complaints/priorities?locality=Semmancheri HTTP/1.1" 200 OK
+INFO:     ::1:54501 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     ::1:64487 - "GET /api/admin/rapid-reports?scope=open HTTP/1.1" 200 OK
+INFO:     ::1:51235 - "GET /api/admin/complaints HTTP/1.1" 200 OK
+INFO:     ::1:54657 - "GET /analytics.html HTTP/1.1" 304 Not Modified
+INFO:     ::1:54657 - "GET /api/analytics HTTP/1.1" 200 OK
+INFO:     ::1:54657 - "GET /api/tiles/0/0/0.png HTTP/1.1" 200 OK
+INFO:     ::1:59590 - "GET /deadlines.html HTTP/1.1" 200 OK
+INFO:     ::1:59590 - "GET /js/deadlines.js?v=20261028i HTTP/1.1" 304 Not Modified
+INFO:     ::1:59590 - "GET /api/admin/departments HTTP/1.1" 200 OK
+INFO:     ::1:59590 - "GET /api/deadlines/rules HTTP/1.1" 200 OK
+INFO:     ::1:59590 - "GET /api/deadlines?limit=25&offset=0 HTTP/1.1" 200 OK
