@@ -13,6 +13,9 @@ PyMySQL>=1.1
 cryptography>=42.0
 # Reverse geocoding uses the public OpenStreetMap Nominatim API over HTTP.
 requests>=2.31
+# Test dependencies
+pytest>=8.2
+httpx>=0.27
 # --- Optional: real AI image analysis ---
 # Uncomment and install to connect a real YOLO/OpenCV model later.
 # opencv-python>=4.9
